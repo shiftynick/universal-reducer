@@ -1,0 +1,5 @@
+combine(1 then 5): WRONG ROW
+combine(5 then 1): WRONG ROW
+combine(3 then 3): right
+combine(6 then 1): WRONG ROW
+combine(7 then 2): right

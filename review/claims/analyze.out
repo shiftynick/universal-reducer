@@ -1,0 +1,109 @@
+====================================================================================================
+ELEMENTARY RULES (all 256)
+
+0. The original finder with three other seeds for its random starts (seed 2026 gives 221 / 15 / 9 / 0 / 11):
+   seed 11: groups [221, 16, 8, 0, 11]; settles 217, one cell 245, patches 235; patch-only group [18, 41, 105, 122, 124, 126, 129, 137, 146, 153, 161, 165, 182, 183, 193, 195]
+            special-start group [22, 54, 106, 109, 110, 120, 147, 151]
+   seed 12: groups [221, 15, 9, 0, 11]; settles 217, one cell 245, patches 234; patch-only group [18, 97, 105, 122, 124, 126, 129, 146, 153, 161, 165, 182, 183, 193, 195]
+            special-start group [22, 54, 106, 109, 110, 120, 137, 147, 151]
+   seed 13: groups [221, 16, 8, 0, 11]; settles 217, one cell 245, patches 235; patch-only group [18, 97, 105, 122, 124, 126, 129, 137, 146, 153, 161, 165, 182, 183, 193, 195]
+            special-start group [22, 54, 106, 109, 110, 120, 147, 151]
+
+1. What the headline 245 is made of (default thresholds, my fixed set of 12 patches):
+   pass from one black cell: 245;  from all 12 patches: 236;  settle: 218
+   settle but NOT one-cell: [];  every-patch but NOT one-cell: []
+   so 'any route found something' = one-cell route alone: 245 vs 245
+   rules failing from one cell: [30, 45, 73, 75, 86, 89, 101, 135, 149, 169, 225]
+
+2. Reuse from one black cell: how many rules reach the far step within a budget of table entries
+   budget             300      1,000      3,000     10,000     30,000    100,000    400,000
+   to 1e9             181        239        241        241        245        245        245
+   to 1e18             42        232        241        241        241        245        245
+   to 1e36              8        162        234        241        241        241        245
+   rules needing more than 10,000 entries from one cell (entries, rule): [(52295, 124), (52358, 193), (52541, 137), (53065, 110)]
+   rules passing to 1e9 but not 1e18 at 400,000: []
+
+3. Reuse from 12 random 40-cell patches
+   budget                           3,000     10,000     30,000    100,000    400,000
+   rules passing all 12               231        233        233        236        237
+   rules passing at least 11          232        233        233        237
+   rules passing at least 10          234        235        237        239
+   rules passing at least  9          234        236        239        240
+   rules that pass some but not all (rule: passed of tried; the job stops after 4 failures): {22: (0, 4), 73: (2, 6), 94: (10, 12), 106: (0, 4), 109: (2, 6), 120: (0, 4), 133: (9, 12), 147: (10, 12), 151: (0, 4), 193: (11, 12)}
+
+4. Settling on a ring: rules passing 'every one of 6 starts in a loop within T ring-widths of steps'
+   ring widths            T =    2     5    10    20    40    80   160   400
+   (61, 122, 244)              151   206   208   218   221   222   223   223
+   (61,)                       153   213   217   227   230   230   233   236
+   (122,)                      184   208   219   220   225   225   225   226
+   (244,)                      187   217   218   220   221   222   223   223
+   (488,)                      192   218   218   222   222   222   222     -
+   (976,)                      197   218   218   218   220   220     -     -
+   (61, 122, 244, 488, 976)    151   206   208   218   219   219     -     -
+   settle at 61/122/244 within 20 but not at 488/976 within 20: []
+   the reverse: []
+   do not settle within 20 at 61/122/244 but do within 400: [109, 110, 124, 137, 193]
+   worst settling time in ring-widths, by ring width, for rules whose time grows faster than the ring:
+     rule 109:       7.0       33.2       40.8    over cap    over cap
+
+5. The four-way split of the write-up's table under other thresholds (elementary)
+   default: rings 61/122/244, T=20, 100,000, 12 of 12        settles 218 (85.2%)  restless, every patch  20 ( 7.8%)  restless, one cell only   7 ( 2.7%)  nothing  11 ( 4.3%)
+   T=5                                                       settles 206 (80.5%)  restless, every patch  32 (12.5%)  restless, one cell only   7 ( 2.7%)  nothing  11 ( 4.3%)
+   T=80                                                      settles 222 (86.7%)  restless, every patch  18 ( 7.0%)  restless, one cell only   5 ( 2.0%)  nothing  11 ( 4.3%)
+   T=400                                                     settles 223 (87.1%)  restless, every patch  17 ( 6.6%)  restless, one cell only   5 ( 2.0%)  nothing  11 ( 4.3%)
+   rings 488/976, T=20                                       settles 218 (85.2%)  restless, every patch  20 ( 7.8%)  restless, one cell only   7 ( 2.7%)  nothing  11 ( 4.3%)
+   budget 3,000                                              settles 218 (85.2%)  restless, every patch  15 ( 5.9%)  restless, one cell only   8 ( 3.1%)  nothing  15 ( 5.9%)
+   budget 10,000                                             settles 218 (85.2%)  restless, every patch  17 ( 6.6%)  restless, one cell only   6 ( 2.3%)  nothing  15 ( 5.9%)
+   budget 400,000                                            settles 218 (85.2%)  restless, every patch  21 ( 8.2%)  restless, one cell only   6 ( 2.3%)  nothing  11 ( 4.3%)
+   at least 10 of 12 patches                                 settles 218 (85.2%)  restless, every patch  22 ( 8.6%)  restless, one cell only   5 ( 2.0%)  nothing  11 ( 4.3%)
+
+6. What the patches turn into at step 1e18 (cells differing from the background), for rules that do not settle
+   restless but every patch passes: 20 rules: {'keeps growing': 20}
+     keeps growing: [18, 54, 60, 90, 102, 105, 110, 122, 124, 126, 129, 137, 146, 150, 153, 161, 165, 182, 183, 195]
+
+====================================================================================================
+PATCH SIZE (5 random patches per size; entries to reach 1e18; 'over' = more than 400,000)
+   rule                       L=10                      L=20                      L=40                      L=80                     L=160                     L=320
+     18      5/5 pass, max   1,444     5/5 pass, max   1,825     5/5 pass, max   2,710     5/5 pass, max   3,474     5/5 pass, max  42,999     5/5 pass, max  69,438
+     60      5/5 pass, max     947     5/5 pass, max   1,000     5/5 pass, max   1,170     5/5 pass, max   1,475     5/5 pass, max   2,350     5/5 pass, max   5,634
+     90      5/5 pass, max     562     5/5 pass, max     587     5/5 pass, max     680     5/5 pass, max     898     5/5 pass, max   1,353     5/5 pass, max   2,978
+    102      5/5 pass, max     934     5/5 pass, max     992     5/5 pass, max   1,148     5/5 pass, max   1,462     5/5 pass, max   2,337     5/5 pass, max   5,630
+    105      5/5 pass, max   1,099     5/5 pass, max   1,164     5/5 pass, max   1,340     5/5 pass, max   1,695     5/5 pass, max   2,851     5/5 pass, max   7,265
+    107      5/5 pass, max     548     5/5 pass, max     568     5/5 pass, max     649     5/5 pass, max     746     5/5 pass, max   1,108     5/5 pass, max   1,806
+    110      5/5 pass, max  73,773     4/5 pass, max 147,853     5/5 pass, max  13,420     5/5 pass, max  78,205     3/5 pass, max 217,586     5/5 pass, max  69,793
+    122      5/5 pass, max     932     5/5 pass, max   1,346     5/5 pass, max   1,478     5/5 pass, max   3,153     5/5 pass, max  15,829     5/5 pass, max  84,800
+    124      4/5 pass, max 217,328     5/5 pass, max  97,677     5/5 pass, max  74,715     4/5 pass, max 221,460     5/5 pass, max  15,431     5/5 pass, max  17,849
+    126      5/5 pass, max     759     5/5 pass, max     951     5/5 pass, max   1,307     5/5 pass, max   2,885     5/5 pass, max  21,088     4/5 pass, max 104,574
+    129      5/5 pass, max     810     5/5 pass, max     986     5/5 pass, max   1,442     5/5 pass, max   3,210     5/5 pass, max  21,995     4/5 pass, max 127,097
+    146      5/5 pass, max   1,499     5/5 pass, max   1,851     5/5 pass, max   3,411     5/5 pass, max   3,875     5/5 pass, max  17,888     4/5 pass, max 159,877
+    150      5/5 pass, max   1,115     5/5 pass, max   1,180     5/5 pass, max   1,356     5/5 pass, max   1,711     5/5 pass, max   2,867     5/5 pass, max   7,281
+    153      5/5 pass, max   1,014     5/5 pass, max   1,087     5/5 pass, max   1,260     5/5 pass, max   1,607     5/5 pass, max   2,560     5/5 pass, max   5,989
+    161      5/5 pass, max     815     5/5 pass, max   1,023     5/5 pass, max   1,552     5/5 pass, max   3,802     5/5 pass, max  20,834     5/5 pass, max  80,577
+    165      5/5 pass, max     633     5/5 pass, max     673     5/5 pass, max     784     5/5 pass, max   1,040     5/5 pass, max   1,569     5/5 pass, max   3,333
+    182      5/5 pass, max   1,899     5/5 pass, max   2,219     5/5 pass, max   3,134     5/5 pass, max   4,675     5/5 pass, max  22,954     5/5 pass, max  66,704
+    183      5/5 pass, max   1,540     5/5 pass, max   1,904     5/5 pass, max   2,230     5/5 pass, max   4,335     5/5 pass, max  24,263     5/5 pass, max  58,840
+    195      5/5 pass, max   1,018     5/5 pass, max   1,075     5/5 pass, max   1,254     5/5 pass, max   1,578     5/5 pass, max   2,489     5/5 pass, max   5,842
+
+====================================================================================================
+WIDER RULES: a fresh random sample of 200 (seed 777), not the write-up's sample
+   write-up, its own sample of 300:                           settles 38%  every patch 12%  one cell only 16%  nothing 34%
+   default thresholds                                        settles  86 (43.0%)  restless, every patch  25 (12.5%)  restless, one cell only  25 (12.5%)  nothing  64 (32.0%)
+   T=5                                                       settles  68 (34.0%)  restless, every patch  43 (21.5%)  restless, one cell only  25 (12.5%)  nothing  64 (32.0%)
+   T=10                                                      settles  76 (38.0%)  restless, every patch  35 (17.5%)  restless, one cell only  25 (12.5%)  nothing  64 (32.0%)
+   T=40                                                      settles  95 (47.5%)  restless, every patch  17 ( 8.5%)  restless, one cell only  25 (12.5%)  nothing  63 (31.5%)
+   T=80                                                      settles 100 (50.0%)  restless, every patch  12 ( 6.0%)  restless, one cell only  25 (12.5%)  nothing  63 (31.5%)
+   ring 488 only, T=20                                       settles  93 (46.5%)  restless, every patch  19 ( 9.5%)  restless, one cell only  25 (12.5%)  nothing  63 (31.5%)
+   ring 61 only, T=20                                        settles  91 (45.5%)  restless, every patch  24 (12.0%)  restless, one cell only  23 (11.5%)  nothing  62 (31.0%)
+   budget 3,000                                              settles  86 (43.0%)  restless, every patch  10 ( 5.0%)  restless, one cell only  30 (15.0%)  nothing  74 (37.0%)
+   budget 10,000                                             settles  86 (43.0%)  restless, every patch  18 ( 9.0%)  restless, one cell only  31 (15.5%)  nothing  65 (32.5%)
+   budget 30,000                                             settles  86 (43.0%)  restless, every patch  23 (11.5%)  restless, one cell only  27 (13.5%)  nothing  64 (32.0%)
+   budget 400,000                                            settles  86 (43.0%)  restless, every patch  25 (12.5%)  restless, one cell only  27 (13.5%)  nothing  62 (31.0%)
+   at least 10 of 12 patches                                 settles  86 (43.0%)  restless, every patch  25 (12.5%)  restless, one cell only  25 (12.5%)  nothing  64 (32.0%)
+   at least 9 of 12 patches                                  settles  86 (43.0%)  restless, every patch  25 (12.5%)  restless, one cell only  25 (12.5%)  nothing  64 (32.0%)
+   restless but every patch passes: 25 rules; at step 1e18 the patch: {'stays small (under 200 cells)': 4, 'keeps growing': 21}
+   one cell only: 25 rules; at step 1e18 the single cell: {'keeps growing': 15, 'stays small (under 200 cells)': 8, 'dies out (0 cells)': 2}
+   all rules passing from one cell: 136; at step 1e18: {'stays small (under 200 cells)': 51, 'keeps growing': 75, 'dies out (0 cells)': 10}
+   one-cell route alone vs any route: 136 vs 136
+   settle on rings but fail from one cell: 0
+
+ELEMENTARY, one-cell route: what the single cell has become at step 1e18: {'dies out (0 cells)': 42, 'stays small (under 200 cells)': 128, 'keeps growing': 75}

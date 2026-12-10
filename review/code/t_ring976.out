@@ -1,0 +1,4 @@
+rule 110: 8 of 100 random starts not in a loop after 200 ring-widths; the rest closed their loop within 34 ring-widths (median 13); 27 of 100 took more than the finder's 20
+rule 124: 0 of 30 random starts not in a loop after 200 ring-widths; the rest closed their loop within 34 ring-widths (median 12); 8 of 30 took more than the finder's 20
+rule 137: 1 of 30 random starts not in a loop after 200 ring-widths; the rest closed their loop within 28 ring-widths (median 12); 4 of 30 took more than the finder's 20
+rule 193: 2 of 30 random starts not in a loop after 200 ring-widths; the rest closed their loop within 32 ring-widths (median 11); 4 of 30 took more than the finder's 20

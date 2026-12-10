@@ -1,0 +1,5 @@
+a = random n-bit number; b = a 32-bit pattern repeated n/32 times (so b also has n bits)
+    bits   engine, shift-and-add objects  combines   fast (clever.py)           school  largest object
+   1,024                          41,954         5            334,355        1,048,576  2,058 bits
+  10,240                         466,960         9         12,900,627      104,857,600  20,493 bits
+ 102,400                       5,083,212        13        499,005,812   10,485,760,000  204,816 bits

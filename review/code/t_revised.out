@@ -1,0 +1,11 @@
+bits      engine     school(flat)      fast   eng/fast | fast with its small products priced as the engine's additions   eng/that | recipes/fast combines
+  1,000        745,024      1,000,000      318,056    2.3 |        266,519    2.8 | 1.04 5
+ 10,000     74,499,744    100,000,000   12,329,470    6.0 |     10,675,171    7.0 | 1.60 12
+100,000  7,507,095,504 10,000,000,000  481,949,219   15.6 |    410,645,866   18.3 | 1.41 16
+recipe route: wrong products in 400 random pairs x 5 recipe lengths: 0 (the product is right whatever length of recipe is asked for)
+averaging: largest gap from exact shares at 8 step counts up to 40,001: 1.39e-17; at 1e18 the shares sum to 1.000000000000 and differ from 1/51 by at most 1.39e-17
+settles within 20 ring-widths: 218 of 256 (85.2%)
+settles within 80 ring-widths: 222 of 256 (86.7%)
+   gained over the shorter wait: [110, 124, 137, 193]
+settles within 320 ring-widths: 224 of 256 (87.5%)
+   gained over the shorter wait: [73, 109]

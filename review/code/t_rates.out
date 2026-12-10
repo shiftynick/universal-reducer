@@ -1,0 +1,49 @@
+settles  rule  41: [56, 60, 60] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 0.66
+settles  rule  97: [59, 60, 60] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 0.90
+settles  rule 107: [60, 60, 60] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 1.00
+settles  rule 121: [58, 60, 60] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 0.82
+settles  rule  73: [56, 53, 45] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 0.06
+settles  rule 109: [58, 51, 47] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 0.07
+settles  rule 181: [60, 60, 60] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 1.00
+settles  rule 110: [35, 39, 55] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 0.00
+settles  rule 124: [30, 51, 55] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 0.00
+settles  rule 137: [33, 48, 57] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 0.01
+settles  rule 193: [28, 46, 55] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 0.00
+settles  rule  54: [33, 7, 0] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 0.00
+settles  rule 147: [27, 7, 0] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 0.00
+settles  rule  94: [60, 60, 60] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 1.00
+settles  rule 133: [60, 60, 60] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 1.00
+settles  rule  62: [60, 60, 60] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 1.00
+settles  rule 118: [60, 60, 60] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 1.00
+settles  rule 131: [60, 60, 60] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 1.00
+settles  rule 145: [60, 60, 60] of 60 on rings (61, 122, 244)  ->  chance of passing the census test: 1.00
+patches  rule  18: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 122: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 126: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 146: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 182: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 105: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 107: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 110: 115/120 pass  ->  chance of 12 out of 12: 0.60
+patches  rule 124: 115/120 pass  ->  chance of 12 out of 12: 0.60
+patches  rule 129: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 153: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 161: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 165: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 183: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 195: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule  22: 0/120 pass  ->  chance of 12 out of 12: 0.00
+patches  rule  54: 97/120 pass  ->  chance of 12 out of 12: 0.08
+patches  rule 106: 0/120 pass  ->  chance of 12 out of 12: 0.00
+patches  rule 109: 35/120 pass  ->  chance of 12 out of 12: 0.00
+patches  rule 120: 0/120 pass  ->  chance of 12 out of 12: 0.00
+patches  rule 137: 115/120 pass  ->  chance of 12 out of 12: 0.60
+patches  rule 147: 94/120 pass  ->  chance of 12 out of 12: 0.05
+patches  rule 151: 0/120 pass  ->  chance of 12 out of 12: 0.00
+patches  rule 193: 116/120 pass  ->  chance of 12 out of 12: 0.67
+patches  rule  73: 42/120 pass  ->  chance of 12 out of 12: 0.00
+patches  rule  94: 107/120 pass  ->  chance of 12 out of 12: 0.25
+patches  rule 133: 100/120 pass  ->  chance of 12 out of 12: 0.11
+patches  rule  41: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule  97: 120/120 pass  ->  chance of 12 out of 12: 1.00
+patches  rule 121: 120/120 pass  ->  chance of 12 out of 12: 1.00

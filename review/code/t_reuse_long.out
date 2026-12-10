@@ -1,0 +1,339 @@
+1/510 rule 3572411517 r2 random wide patch: 10 step counts, last 16385, 1,346 entries, 0.2s
+2/510 rule 375941249 r2 totalistic one cell: 4 step counts, last 6006, 1,500,001 entries, 8.6s
+3/510 rule 3900801302 r2 totalistic one cell: 3 step counts, last 4097, 1,500,001 entries, 9.8s
+4/510 rule 2147483647 r2 totalistic one cell: 14 step counts, last 40000, 304 entries, 0.2s
+5/510 rule 73 r1 one cell: 2 step counts, last 10006, 1,500,001 entries, 34.2s
+6/510 rule 1771476585 r2 totalistic one cell: 14 step counts, last 40000, 5,240 entries, 3.0s
+7/510 rule 1 r1 patch 300: 11 step counts, last 65536, 1,050 entries, 0.3s
+8/510 rule 1580101191 r2 random wide patch: 4 step counts, last 6006, 1,500,001 entries, 11.1s
+9/510 rule 225 r1 patch 40: 6 step counts, last 9973, 263,015 entries, 1.2s
+10/510 rule 1858027724 r2 random wide patch: 8 step counts, last 10007, 1,500,001 entries, 9.1s
+11/510 rule 22 r1 patch 40: 1 step counts, last 9999, 1,500,001 entries, 33.6s
+12/510 rule 3202071913 r2 random wide patch: 10 step counts, last 16385, 871 entries, 0.2s
+13/510 rule 184 r1 one cell: 17 step counts, last 200003, 1,214 entries, 0.7s
+14/510 rule 591282426 r2 random wide one cell: 12 step counts, last 32767, 1,242 entries, 1.7s
+15/510 rule 150 r1 patch 300: 11 step counts, last 65537, 21,925 entries, 2.8s
+16/510 rule 147 r1 one cell: 17 step counts, last 200003, 1,942 entries, 29.4s
+17/510 rule 3439477056 r2 random wide one cell: 12 step counts, last 32767, 1,244 entries, 0.7s
+18/510 rule 26 r1 patch 40: 17 step counts, last 200003, 2,923 entries, 26.5s
+19/510 rule 215751866 r2 random wide one cell: 12 step counts, last 32767, 927 entries, 0.3s
+20/510 rule 2147549463 r2 totalistic one cell: 14 step counts, last 40001, 26 entries, 0.3s
+21/510 rule 1771542398 r2 totalistic one cell: 3 step counts, last 4097, 1,500,001 entries, 14.5s
+22/510 rule 1482660940 r2 random wide patch: 10 step counts, last 16385, 2,496 entries, 0.7s
+23/510 rule 65815 r2 totalistic one cell: 14 step counts, last 40000, 304 entries, 0.3s
+24/510 rule 126 r1 patch 300: 11 step counts, last 65537, 64,119 entries, 2.8s
+25/510 rule 945202851 r2 random wide patch: 3 step counts, last 4096, 1,500,001 entries, 13.1s
+26/510 rule 120 r1 one cell: 17 step counts, last 200003, 1,214 entries, 1.3s
+27/510 rule 1814441871 r2 random wide patch: 10 step counts, last 16384, 108,127 entries, 4.6s
+28/510 rule 151 r1 patch 300: 1 step counts, last 9999, 1,500,001 entries, 15.1s
+29/510 rule 2541649640 r2 totalistic one cell: 14 step counts, last 40001, 337 entries, 0.5s
+30/510 rule 2523424897 r2 totalistic patch: 3 step counts, last 4097, 1,500,001 entries, 11.0s
+31/510 rule 135 r1 patch 40: 5 step counts, last 8191, 1,500,001 entries, 9.6s
+32/510 rule 383082877 r2 random wide patch: 10 step counts, last 16384, 2,033 entries, 0.2s
+33/510 rule 4276742550 r2 totalistic patch: 10 step counts, last 16385, 1,344 entries, 0.7s
+34/510 rule 0 r2 totalistic patch: 10 step counts, last 16385, 346 entries, 0.0s
+35/510 rule 3900801303 r2 totalistic one cell: 14 step counts, last 40001, 26 entries, 0.3s
+36/510 rule 1222733890 r2 random wide patch: 10 step counts, last 16385, 1,147,000 entries, 10.9s
+37/510 rule 182 r1 patch 40: 17 step counts, last 200003, 9,711 entries, 38.5s
+38/510 rule 1699897530 r2 random wide patch: 10 step counts, last 16385, 27,464 entries, 2.0s
+39/510 rule 2570850157 r2 random wide patch: 10 step counts, last 16385, 422,359 entries, 4.3s
+40/510 rule 1796171053 r2 random wide one cell: 5 step counts, last 8190, 1,500,001 entries, 12.0s
+41/510 rule 376007063 r2 totalistic one cell: 14 step counts, last 40000, 304 entries, 0.3s
+42/510 rule 3861556472 r2 random wide one cell: 12 step counts, last 32767, 502 entries, 0.4s
+43/510 rule 3165988662 r2 random wide one cell: 5 step counts, last 8191, 1,500,001 entries, 16.7s
+44/510 rule 102 r1 one cell: 17 step counts, last 200003, 2,106 entries, 17.1s
+45/510 rule 1482660940 r2 random wide one cell: 12 step counts, last 32767, 2,094 entries, 3.4s
+46/510 rule 2147549462 r2 totalistic one cell: 14 step counts, last 40001, 1,340 entries, 4.0s
+47/510 rule 3649922278 r2 random wide patch: 4 step counts, last 6007, 1,500,001 entries, 9.6s
+48/510 rule 3329714070 r2 random wide one cell: 4 step counts, last 6007, 1,500,001 entries, 13.0s
+49/510 rule 60 r1 one cell: 17 step counts, last 200003, 2,351 entries, 19.1s
+50/510 rule 2902402184 r2 random wide one cell: 12 step counts, last 32767, 837 entries, 0.3s
+51/510 rule 193 r1 patch 40: 17 step counts, last 200003, 60,182 entries, 13.6s
+52/510 rule 133 r1 patch 40: 17 step counts, last 200003, 3,688 entries, 26.7s
+53/510 rule 2709489264 r2 random wide one cell: 12 step counts, last 32767, 4,352 entries, 3.5s
+54/510 rule 225 r1 one cell: 6 step counts, last 9973, 6,301 entries, 0.2s
+55/510 rule 45 r1 patch 40: 6 step counts, last 9972, 1,497,046 entries, 12.5s
+56/510 rule 4294901480 r2 totalistic patch: 10 step counts, last 16385, 2,036 entries, 0.4s
+57/510 rule 1686163583 r2 random wide patch: 10 step counts, last 16384, 4,184 entries, 0.7s
+58/510 rule 62 r1 patch 300: 11 step counts, last 65537, 5,575 entries, 3.7s
+59/510 rule 3078435338 r2 random wide one cell: 12 step counts, last 32767, 1,182 entries, 5.0s
+60/510 rule 2834731647 r2 random wide one cell: 12 step counts, last 32767, 8,873 entries, 3.4s
+61/510 rule 696215847 r2 random wide one cell: 12 step counts, last 32766, 1,655 entries, 0.7s
+62/510 rule 1933336024 r2 random wide one cell: 4 step counts, last 6007, 1,500,001 entries, 11.2s
+63/510 rule 2929572617 r2 random wide patch: 10 step counts, last 16385, 887 entries, 0.2s
+64/510 rule 3746375114 r2 random wide patch: 10 step counts, last 16385, 63,727 entries, 1.0s
+65/510 rule 3727149419 r2 random wide patch: 4 step counts, last 6007, 1,500,001 entries, 8.4s
+66/510 rule 1 r1 patch 40: 17 step counts, last 200002, 972 entries, 0.8s
+67/510 rule 2165708393 r2 totalistic patch: 3 step counts, last 4097, 1,500,001 entries, 9.7s
+68/510 rule 3103635843 r2 random wide one cell: 12 step counts, last 32767, 859 entries, 0.3s
+69/510 rule 4276676737 r2 totalistic one cell: 14 step counts, last 40001, 647 entries, 0.3s
+70/510 rule 193 r1 patch 300: 11 step counts, last 65537, 29,647 entries, 1.7s
+71/510 rule 399354329 r2 random wide one cell: 4 step counts, last 6006, 1,500,001 entries, 12.1s
+72/510 rule 150 r1 one cell: 17 step counts, last 200003, 3,010 entries, 33.1s
+73/510 rule 3165988662 r2 random wide patch: 5 step counts, last 8191, 1,500,001 entries, 16.2s
+74/510 rule 936393231 r2 random wide one cell: 12 step counts, last 32766, 5,581 entries, 2.1s
+75/510 rule 697269491 r2 random wide patch: 10 step counts, last 16384, 847,800 entries, 9.1s
+76/510 rule 105 r1 patch 300: 11 step counts, last 65536, 17,108 entries, 3.0s
+77/510 rule 394231806 r2 totalistic patch: 4 step counts, last 6007, 1,500,001 entries, 11.0s
+78/510 rule 57 r1 patch 300: 11 step counts, last 65536, 3,803 entries, 1.5s
+79/510 rule 950204973 r2 random wide one cell: 12 step counts, last 32766, 2,626 entries, 2.9s
+80/510 rule 3919026047 r2 totalistic one cell: 14 step counts, last 40001, 26 entries, 0.4s
+81/510 rule 101 r1 patch 40: 5 step counts, last 8190, 1,500,001 entries, 9.4s
+82/510 rule 157295528 r2 random wide patch: 10 step counts, last 16385, 1,370 entries, 0.2s
+83/510 rule 1993435406 r2 random wide one cell: 5 step counts, last 8191, 1,500,001 entries, 16.4s
+84/510 rule 1159025032 r2 random wide patch: 10 step counts, last 16385, 4,490 entries, 1.1s
+85/510 rule 3051323133 r2 random wide patch: 5 step counts, last 8191, 1,500,001 entries, 10.4s
+86/510 rule 1921783679 r2 random wide one cell: 12 step counts, last 32766, 1,684 entries, 0.4s
+87/510 rule 2289763106 r2 random wide patch: 10 step counts, last 16385, 3,598 entries, 1.0s
+88/510 rule 1059719970 r2 random wide one cell: 12 step counts, last 32767, 1,984 entries, 2.6s
+89/510 rule 2147483649 r2 totalistic patch: 10 step counts, last 16385, 1,932 entries, 0.6s
+90/510 rule 41 r1 one cell: 17 step counts, last 200002, 992 entries, 0.8s
+91/510 rule 26 r1 patch 300: 11 step counts, last 65537, 2,866 entries, 3.2s
+92/510 rule 137 r1 patch 300: 11 step counts, last 65537, 52,851 entries, 2.1s
+93/510 rule 107 r1 patch 40: 17 step counts, last 200002, 1,705 entries, 1.0s
+94/510 rule 126 r1 one cell: 17 step counts, last 200003, 3,318 entries, 30.3s
+95/510 rule 22 r1 one cell: 17 step counts, last 200003, 1,793 entries, 29.4s
+96/510 rule 26 r1 one cell: 17 step counts, last 200003, 1,788 entries, 23.9s
+97/510 rule 133 r1 one cell: 17 step counts, last 200003, 2,269 entries, 33.8s
+98/510 rule 3011234495 r2 random wide patch: 10 step counts, last 16385, 997 entries, 0.4s
+99/510 rule 2504021612 r2 random wide patch: 10 step counts, last 16385, 2,856 entries, 1.4s
+100/510 rule 18 r1 patch 40: 17 step counts, last 200003, 9,173 entries, 61.5s
+101/510 rule 1935857927 r2 random wide patch: 10 step counts, last 16384, 6,444 entries, 1.2s
+102/510 rule 3484649905 r2 random wide patch: 10 step counts, last 16385, 1,967 entries, 0.5s
+103/510 rule 3560977637 r2 random wide patch: 10 step counts, last 16385, 1,316 entries, 1.9s
+104/510 rule 375941248 r2 totalistic one cell: 14 step counts, last 40001, 337 entries, 0.8s
+105/510 rule 584605478 r2 random wide patch: 4 step counts, last 6007, 1,500,001 entries, 17.4s
+106/510 rule 352401871 r2 random wide one cell: 12 step counts, last 32766, 272 entries, 0.3s
+107/510 rule 2147483647 r2 totalistic patch: 10 step counts, last 16384, 317 entries, 0.1s
+108/510 rule 165 r1 patch 300: 11 step counts, last 65537, 8,915 entries, 2.4s
+109/510 rule 165 r1 patch 40: 17 step counts, last 200003, 2,417 entries, 25.5s
+110/510 rule 62 r1 patch 40: 17 step counts, last 200003, 4,708 entries, 29.9s
+111/510 rule 153 r1 patch 300: 11 step counts, last 65537, 16,373 entries, 2.3s
+112/510 rule 522386216 r2 random wide patch: 10 step counts, last 16385, 3,657 entries, 0.5s
+113/510 rule 945202851 r2 random wide one cell: 3 step counts, last 4096, 1,500,001 entries, 27.0s
+114/510 rule 1 r2 totalistic one cell: 14 step counts, last 40000, 442 entries, 0.3s
+115/510 rule 193 r1 one cell: 17 step counts, last 200003, 57,181 entries, 22.8s
+116/510 rule 753760373 r2 random wide one cell: 12 step counts, last 32766, 1,686 entries, 0.6s
+117/510 rule 2231529582 r2 random wide one cell: 8 step counts, last 10007, 1,500,001 entries, 9.6s
+118/510 rule 394231806 r2 totalistic one cell: 14 step counts, last 40001, 2,545 entries, 5.5s
+119/510 rule 195 r1 patch 300: 11 step counts, last 65537, 16,201 entries, 1.5s
+120/510 rule 105 r1 patch 40: 17 step counts, last 200002, 3,983 entries, 51.5s
+121/510 rule 2272464311 r2 random wide one cell: 12 step counts, last 32767, 23 entries, 0.3s
+122/510 rule 2300535941 r2 random wide one cell: 12 step counts, last 32767, 5,632 entries, 4.9s
+123/510 rule 73 r1 patch 40: 17 step counts, last 200002, 4,173 entries, 28.1s
+124/510 rule 18224745 r2 totalistic one cell: 14 step counts, last 40000, 1,155 entries, 0.4s
+125/510 rule 215751866 r2 random wide patch: 10 step counts, last 16385, 4,676 entries, 0.4s
+126/510 rule 1194143419 r2 random wide patch: 10 step counts, last 16384, 5,426 entries, 0.6s
+127/510 rule 542574100 r2 random wide one cell: 12 step counts, last 32767, 1,028 entries, 0.4s
+128/510 rule 606344006 r2 random wide patch: 4 step counts, last 6007, 1,500,001 entries, 9.9s
+129/510 rule 1168405996 r2 random wide one cell: 6 step counts, last 9973, 1,500,001 entries, 14.4s
+130/510 rule 146 r1 patch 40: 17 step counts, last 200003, 5,831 entries, 32.0s
+131/510 rule 2751458129 r2 random wide patch: 10 step counts, last 16385, 1,074 entries, 0.2s
+132/510 rule 65814 r2 totalistic patch: 5 step counts, last 8191, 1,500,001 entries, 13.5s
+133/510 rule 2129193088 r2 totalistic one cell: 14 step counts, last 40001, 337 entries, 0.3s
+134/510 rule 2129258903 r2 totalistic one cell: 14 step counts, last 40000, 304 entries, 0.3s
+135/510 rule 3331200240 r2 random wide one cell: 12 step counts, last 32767, 502 entries, 0.4s
+136/510 rule 137 r1 one cell: 17 step counts, last 200003, 57,228 entries, 14.9s
+137/510 rule 3861556472 r2 random wide patch: 10 step counts, last 16385, 2,227 entries, 0.4s
+138/510 rule 2197863120 r2 random wide one cell: 12 step counts, last 32767, 502 entries, 0.5s
+139/510 rule 394231807 r2 totalistic one cell: 14 step counts, last 40000, 304 entries, 0.6s
+140/510 rule 18 r1 one cell: 17 step counts, last 200003, 1,788 entries, 27.2s
+141/510 rule 184 r1 patch 300: 11 step counts, last 65537, 2,427 entries, 0.4s
+142/510 rule 60 r1 patch 300: 11 step counts, last 65537, 16,686 entries, 1.8s
+143/510 rule 1933336024 r2 random wide patch: 4 step counts, last 6007, 1,500,001 entries, 16.8s
+144/510 rule 3560977637 r2 random wide one cell: 12 step counts, last 32767, 2,741 entries, 1.8s
+145/510 rule 3521988333 r2 random wide one cell: 4 step counts, last 6007, 1,500,001 entries, 10.5s
+146/510 rule 3273717648 r2 random wide patch: 10 step counts, last 16385, 1,389 entries, 2.6s
+147/510 rule 1717813663 r2 random wide patch: 4 step counts, last 6006, 1,500,001 entries, 13.7s
+148/510 rule 1353272295 r2 random wide one cell: 4 step counts, last 6006, 1,500,001 entries, 18.7s
+149/510 rule 1154748391 r2 random wide patch: 5 step counts, last 8190, 1,500,001 entries, 15.0s
+150/510 rule 3918960232 r2 totalistic patch: 10 step counts, last 16385, 1,153 entries, 0.2s
+151/510 rule 2504021612 r2 random wide one cell: 12 step counts, last 32767, 1,256 entries, 0.3s
+152/510 rule 184 r1 patch 40: 17 step counts, last 200003, 1,797 entries, 0.9s
+153/510 rule 2570850157 r2 random wide one cell: 12 step counts, last 32767, 648,046 entries, 7.3s
+154/510 rule 485578927 r2 random wide patch: 10 step counts, last 16384, 1,778 entries, 0.2s
+155/510 rule 394165992 r2 totalistic patch: 10 step counts, last 16385, 6,461 entries, 1.0s
+156/510 rule 2147549463 r2 totalistic patch: 4 step counts, last 6007, 1,500,001 entries, 17.2s
+157/510 rule 2147417832 r2 totalistic one cell: 14 step counts, last 40001, 337 entries, 0.4s
+158/510 rule 2147483646 r2 totalistic one cell: 14 step counts, last 40001, 2,414 entries, 5.9s
+159/510 rule 2504063029 r2 random wide one cell: 12 step counts, last 32767, 2,180 entries, 2.3s
+160/510 rule 352401871 r2 random wide patch: 10 step counts, last 16384, 593 entries, 0.2s
+161/510 rule 94 r1 patch 300: 11 step counts, last 65537, 5,878 entries, 3.0s
+162/510 rule 4276742551 r2 totalistic one cell: 14 step counts, last 40001, 26 entries, 0.3s
+163/510 rule 126217038 r2 random wide one cell: 4 step counts, last 6007, 1,500,001 entries, 12.4s
+164/510 rule 3185018925 r2 random wide one cell: 12 step counts, last 32767, 919 entries, 0.8s
+165/510 rule 2751458129 r2 random wide one cell: 12 step counts, last 32767, 841 entries, 0.4s
+166/510 rule 2165708393 r2 totalistic one cell: 3 step counts, last 4097, 1,500,001 entries, 15.6s
+167/510 rule 73 r1 one cell: 6 step counts, last 9972, 964,643 entries, 3.7s
+168/510 rule 121 r1 one cell: 17 step counts, last 200002, 1,228 entries, 1.1s
+169/510 rule 2523424897 r2 totalistic one cell: 3 step counts, last 4097, 1,500,001 entries, 11.9s
+170/510 rule 3292333715 r2 random wide one cell: 4 step counts, last 6007, 1,500,001 entries, 10.4s
+171/510 rule 1753251841 r2 totalistic patch: 5 step counts, last 8190, 1,500,001 entries, 10.0s
+172/510 rule 367666515 r2 random wide one cell: 9 step counts, last 16382, 1,500,001 entries, 12.9s
+173/510 rule 124 r1 patch 300: 11 step counts, last 65537, 78,451 entries, 3.2s
+174/510 rule 4276742550 r2 totalistic one cell: 14 step counts, last 40001, 1,808 entries, 5.6s
+175/510 rule 2998427063 r2 random wide patch: 5 step counts, last 8191, 1,500,001 entries, 12.3s
+176/510 rule 169 r1 patch 40: 6 step counts, last 9973, 279,793 entries, 1.2s
+177/510 rule 18 r1 patch 300: 11 step counts, last 65537, 120,522 entries, 3.0s
+178/510 rule 2165774206 r2 totalistic one cell: 14 step counts, last 40001, 5,015 entries, 3.5s
+179/510 rule 146 r1 one cell: 17 step counts, last 200003, 1,788 entries, 28.5s
+180/510 rule 2231529582 r2 random wide patch: 8 step counts, last 10007, 1,500,001 entries, 14.7s
+181/510 rule 2902402184 r2 random wide patch: 10 step counts, last 16385, 985 entries, 0.3s
+182/510 rule 199969116 r2 random wide patch: 10 step counts, last 16385, 3,324 entries, 1.2s
+183/510 rule 936393231 r2 random wide patch: 10 step counts, last 16384, 35,561 entries, 1.0s
+184/510 rule 86 r1 one cell: 5 step counts, last 8191, 1,500,001 entries, 14.5s
+185/510 rule 2800287103 r2 random wide one cell: 12 step counts, last 32767, 751 entries, 0.8s
+186/510 rule 110 r1 patch 40: 17 step counts, last 200003, 17,989 entries, 24.4s
+187/510 rule 1240184096 r2 random wide patch: 10 step counts, last 16385, 1,617 entries, 0.4s
+188/510 rule 18290559 r2 totalistic patch: 10 step counts, last 16384, 480 entries, 0.4s
+189/510 rule 2523490710 r2 totalistic patch: 10 step counts, last 16385, 8,120 entries, 3.0s
+190/510 rule 2823070274 r2 random wide patch: 10 step counts, last 16385, 987 entries, 0.3s
+191/510 rule 165 r1 one cell: 17 step counts, last 200003, 1,686 entries, 41.2s
+192/510 rule 3900735488 r2 totalistic patch: 10 step counts, last 16385, 446 entries, 0.2s
+193/510 rule 3331200240 r2 random wide patch: 10 step counts, last 16385, 727 entries, 0.4s
+194/510 rule 41 r1 patch 300: 11 step counts, last 65536, 3,035 entries, 0.6s
+195/510 rule 3103635843 r2 random wide patch: 10 step counts, last 16385, 897 entries, 0.4s
+196/510 rule 1771476584 r2 totalistic one cell: 14 step counts, last 40001, 337 entries, 0.7s
+197/510 rule 1753317654 r2 totalistic patch: 3 step counts, last 4097, 1,500,001 entries, 13.8s
+198/510 rule 57 r1 patch 40: 17 step counts, last 200002, 5,075 entries, 23.6s
+199/510 rule 1814441871 r2 random wide one cell: 12 step counts, last 32766, 150,011 entries, 5.6s
+200/510 rule 1753251840 r2 totalistic one cell: 14 step counts, last 40001, 337 entries, 0.4s
+201/510 rule 161 r1 patch 40: 17 step counts, last 200003, 4,883 entries, 47.8s
+202/510 rule 54 r1 patch 300: 11 step counts, last 65537, 306,583 entries, 8.0s
+203/510 rule 2272464311 r2 random wide patch: 10 step counts, last 16385, 560,605 entries, 5.2s
+204/510 rule 2523490710 r2 totalistic one cell: 14 step counts, last 40001, 6,096 entries, 6.5s
+205/510 rule 297946790 r2 random wide one cell: 12 step counts, last 32767, 1,317 entries, 2.5s
+206/510 rule 2165708392 r2 totalistic one cell: 14 step counts, last 40001, 337 entries, 0.5s
+207/510 rule 109 r1 patch 300: 11 step counts, last 65536, 35,761 entries, 6.5s
+208/510 rule 65814 r2 totalistic one cell: 14 step counts, last 40001, 1,326 entries, 5.2s
+209/510 rule 647403312 r2 random wide patch: 10 step counts, last 16385, 1,812 entries, 0.3s
+210/510 rule 2830996699 r2 random wide one cell: 12 step counts, last 32767, 12,774 entries, 0.6s
+211/510 rule 4294967294 r2 totalistic one cell: 14 step counts, last 40001, 1,635 entries, 4.2s
+212/510 rule 90 r1 patch 300: 11 step counts, last 65537, 9,599 entries, 3.1s
+213/510 rule 3202071913 r2 random wide one cell: 12 step counts, last 32767, 912 entries, 0.4s
+214/510 rule 4276676736 r2 totalistic patch: 10 step counts, last 16385, 579 entries, 0.2s
+215/510 rule 1173836292 r2 random wide one cell: 4 step counts, last 6007, 1,500,001 entries, 12.0s
+216/510 rule 1168405996 r2 random wide patch: 6 step counts, last 9973, 1,500,001 entries, 10.3s
+217/510 rule 647403312 r2 random wide one cell: 12 step counts, last 32767, 1,766 entries, 0.6s
+218/510 rule 3051323133 r2 random wide one cell: 12 step counts, last 32767, 1,157 entries, 5.7s
+219/510 rule 2129193089 r2 totalistic one cell: 14 step counts, last 40000, 3,986 entries, 7.0s
+220/510 rule 2218624861 r2 random wide one cell: 6 step counts, last 9973, 1,500,001 entries, 15.5s
+221/510 rule 3900801302 r2 totalistic patch: 3 step counts, last 4097, 1,500,001 entries, 14.5s
+222/510 rule 485578927 r2 random wide one cell: 12 step counts, last 32766, 4,865 entries, 1.4s
+223/510 rule 2189189564 r2 random wide one cell: 12 step counts, last 32767, 1,316 entries, 0.7s
+224/510 rule 120 r1 patch 40: 5 step counts, last 23456, 1,500,001 entries, 16.6s
+225/510 rule 4276676737 r2 totalistic patch: 10 step counts, last 16385, 521 entries, 0.2s
+226/510 rule 137 r1 patch 40: 17 step counts, last 200003, 123,997 entries, 14.6s
+227/510 rule 18290558 r2 totalistic one cell: 14 step counts, last 40001, 2,532 entries, 3.7s
+228/510 rule 1796171053 r2 random wide patch: 5 step counts, last 8190, 1,500,001 entries, 8.9s
+229/510 rule 3273717648 r2 random wide one cell: 12 step counts, last 32767, 1,264 entries, 0.4s
+230/510 rule 161 r1 one cell: 17 step counts, last 200003, 3,273 entries, 20.2s
+231/510 rule 2189189564 r2 random wide patch: 10 step counts, last 16385, 1,916 entries, 0.5s
+232/510 rule 2165708392 r2 totalistic patch: 10 step counts, last 16385, 474 entries, 0.1s
+233/510 rule 375941248 r2 totalistic patch: 10 step counts, last 16385, 419 entries, 0.1s
+234/510 rule 2541715454 r2 totalistic patch: 3 step counts, last 4097, 1,500,001 entries, 8.3s
+235/510 rule 3292333715 r2 random wide patch: 4 step counts, last 6007, 1,500,001 entries, 7.6s
+236/510 rule 2447963458 r2 random wide patch: 10 step counts, last 16385, 6,979 entries, 0.5s
+237/510 rule 2941865747 r2 random wide one cell: 12 step counts, last 32767, 197,796 entries, 2.4s
+238/510 rule 3919026047 r2 totalistic patch: 10 step counts, last 16385, 387 entries, 0.1s
+239/510 rule 129 r1 one cell: 17 step counts, last 200003, 3,273 entries, 18.0s
+240/510 rule 1422141028 r2 random wide patch: 10 step counts, last 16385, 1,417 entries, 0.1s
+241/510 rule 54 r1 one cell: 17 step counts, last 200003, 2,155 entries, 21.2s
+242/510 rule 3321669507 r2 random wide one cell: 12 step counts, last 32767, 1,262 entries, 0.2s
+243/510 rule 122 r1 one cell: 17 step counts, last 200003, 2,135 entries, 22.5s
+244/510 rule 606344006 r2 random wide one cell: 4 step counts, last 6007, 1,500,001 entries, 8.6s
+245/510 rule 57 r1 one cell: 17 step counts, last 200002, 4,601 entries, 11.0s
+246/510 rule 415463114 r2 random wide patch: 10 step counts, last 16385, 1,622 entries, 0.7s
+247/510 rule 2147483648 r2 totalistic one cell: 14 step counts, last 40001, 337 entries, 0.2s
+248/510 rule 394165993 r2 totalistic patch: 10 step counts, last 16384, 697 entries, 0.1s
+249/510 rule 542574100 r2 random wide patch: 10 step counts, last 16385, 3,643 entries, 0.4s
+250/510 rule 4183376301 r2 random wide one cell: 12 step counts, last 32767, 954 entries, 0.3s
+251/510 rule 182 r1 patch 300: 11 step counts, last 65537, 82,517 entries, 2.3s
+252/510 rule 133 r1 patch 300: 10 step counts, last 65535, 1,500,001 entries, 8.2s
+253/510 rule 2447963458 r2 random wide one cell: 12 step counts, last 32767, 1,805 entries, 2.1s
+254/510 rule 2124205817 r2 random wide one cell: 4 step counts, last 6006, 1,500,001 entries, 8.3s
+255/510 rule 1741412526 r2 random wide patch: 4 step counts, last 6007, 1,500,001 entries, 9.0s
+256/510 rule 297946790 r2 random wide patch: 5 step counts, last 8191, 1,500,001 entries, 6.2s
+257/510 rule 2072088361 r2 random wide patch: 10 step counts, last 16384, 2,115 entries, 0.5s
+258/510 rule 126869625 r2 random wide patch: 4 step counts, last 6006, 1,500,001 entries, 7.0s
+259/510 rule 2541715454 r2 totalistic one cell: 4 step counts, last 6007, 1,500,001 entries, 7.6s
+260/510 rule 4183376301 r2 random wide patch: 10 step counts, last 16385, 1,044 entries, 0.2s
+261/510 rule 1771476584 r2 totalistic patch: 10 step counts, last 16385, 906 entries, 0.1s
+262/510 rule 731431829 r2 random wide patch: 4 step counts, last 6006, 1,500,001 entries, 9.8s
+263/510 rule 2700110843 r2 random wide one cell: 12 step counts, last 32767, 1,657 entries, 3.3s
+264/510 rule 3585279384 r2 random wide one cell: 12 step counts, last 32767, 1,878 entries, 2.3s
+265/510 rule 2830996699 r2 random wide patch: 10 step counts, last 16385, 1,007 entries, 0.2s
+266/510 rule 2129193089 r2 totalistic patch: 5 step counts, last 8190, 1,500,001 entries, 8.5s
+267/510 rule 1330675188 r2 random wide one cell: 12 step counts, last 32767, 2,085 entries, 0.9s
+268/510 rule 3484649905 r2 random wide one cell: 12 step counts, last 32767, 1,238 entries, 0.6s
+269/510 rule 154 r1 patch 40: 17 step counts, last 200003, 2,765 entries, 34.2s
+270/510 rule 18290558 r2 totalistic patch: 5 step counts, last 8191, 1,500,001 entries, 8.9s
+271/510 rule 3935281486 r2 random wide one cell: 12 step counts, last 32767, 1,636 entries, 2.7s
+272/510 rule 110 r1 one cell: 17 step counts, last 200003, 57,720 entries, 11.4s
+273/510 rule 2129193088 r2 totalistic patch: 10 step counts, last 16385, 590 entries, 0.1s
+274/510 rule 149 r1 patch 40: 5 step counts, last 8191, 1,500,001 entries, 6.6s
+275/510 rule 2197863120 r2 random wide patch: 10 step counts, last 16385, 756 entries, 0.1s
+276/510 rule 2165774207 r2 totalistic one cell: 14 step counts, last 40001, 26 entries, 0.3s
+277/510 rule 60 r1 patch 40: 17 step counts, last 200003, 3,653 entries, 8.3s
+278/510 rule 150 r1 patch 40: 17 step counts, last 200003, 4,624 entries, 19.1s
+279/510 rule 1173836292 r2 random wide patch: 4 step counts, last 6007, 1,500,001 entries, 5.1s
+280/510 rule 3900735488 r2 totalistic one cell: 14 step counts, last 40001, 337 entries, 0.2s
+281/510 rule 86 r1 patch 40: 5 step counts, last 8191, 1,500,001 entries, 6.2s
+282/510 rule 1753251841 r2 totalistic one cell: 5 step counts, last 8190, 1,500,001 entries, 9.8s
+283/510 rule 1753317655 r2 totalistic patch: 10 step counts, last 16384, 575 entries, 0.2s
+284/510 rule 149 r1 one cell: 5 step counts, last 8191, 1,500,001 entries, 12.7s
+285/510 rule 54 r1 patch 40: 17 step counts, last 200003, 4,216 entries, 37.1s
+286/510 rule 109 r1 patch 40: 17 step counts, last 200002, 4,539 entries, 35.6s
+287/510 rule 502992446 r2 random wide patch: 4 step counts, last 6007, 1,500,001 entries, 9.0s
+288/510 rule 522386216 r2 random wide one cell: 12 step counts, last 32767, 1,244 entries, 0.4s
+289/510 rule 2147417833 r2 totalistic patch: 5 step counts, last 8190, 1,500,001 entries, 10.9s
+290/510 rule 1 r2 totalistic patch: 10 step counts, last 16384, 530 entries, 0.2s
+291/510 rule 3011234495 r2 random wide one cell: 12 step counts, last 32767, 842 entries, 0.6s
+292/510 rule 102 r1 patch 300: 11 step counts, last 65537, 16,693 entries, 1.7s
+293/510 rule 121 r1 patch 40: 17 step counts, last 200002, 1,817 entries, 1.1s
+294/510 rule 4192708381 r2 random wide one cell: 12 step counts, last 32767, 290 entries, 0.4s
+295/510 rule 696215847 r2 random wide patch: 10 step counts, last 16384, 4,772 entries, 0.3s
+296/510 rule 18224744 r2 totalistic patch: 10 step counts, last 16385, 439 entries, 0.2s
+297/510 rule 2147483649 r2 totalistic one cell: 14 step counts, last 40001, 2,348 entries, 3.3s
+298/510 rule 2289763106 r2 random wide one cell: 12 step counts, last 32767, 1,449 entries, 3.0s
+299/510 rule 195 r1 one cell: 17 step counts, last 200003, 2,175 entries, 12.5s
+300/510 rule 107 r1 patch 300: 11 step counts, last 65536, 3,304 entries, 0.4s
+301/510 rule 30 r1 patch 40: 5 step counts, last 8191, 1,500,001 entries, 8.9s
+302/510 rule 4192708381 r2 random wide patch: 10 step counts, last 16385, 593 entries, 0.2s
+303/510 rule 1056451076 r2 random wide patch: 10 step counts, last 16385, 1,363 entries, 0.3s
+304/510 rule 1353272295 r2 random wide patch: 4 step counts, last 6006, 1,500,001 entries, 11.6s
+305/510 rule 1771542398 r2 totalistic patch: 3 step counts, last 4097, 1,500,001 entries, 8.6s
+306/510 rule 2218624861 r2 random wide patch: 7 step counts, last 9999, 1,500,001 entries, 7.2s
+307/510 rule 110 r1 patch 300: 11 step counts, last 65537, 82,953 entries, 2.1s
+308/510 rule 3078435338 r2 random wide patch: 10 step counts, last 16385, 12,751 entries, 1.0s
+309/510 rule 147 r1 patch 300: 11 step counts, last 65537, 345,984 entries, 4.5s
+310/510 rule 3321669507 r2 random wide patch: 10 step counts, last 16385, 1,390 entries, 0.2s
+311/510 rule 3918960232 r2 totalistic one cell: 14 step counts, last 40001, 337 entries, 0.3s
+312/510 rule 3919026046 r2 totalistic patch: 10 step counts, last 16385, 1,531 entries, 0.8s
+313/510 rule 73 r1 patch 300: 11 step counts, last 65536, 32,971 entries, 2.9s
+314/510 rule 120 r1 patch 300: 5 step counts, last 23456, 1,500,001 entries, 13.5s
+315/510 rule 2541649641 r2 totalistic patch: 3 step counts, last 4097, 1,500,001 entries, 13.2s
+316/510 rule 2823070274 r2 random wide one cell: 12 step counts, last 32767, 837 entries, 0.6s
+317/510 rule 1935857927 r2 random wide one cell: 12 step counts, last 32766, 7,456 entries, 4.0s
+318/510 rule 73 r1 patch 40: 6 step counts, last 9972, 564,087 entries, 2.0s
+319/510 rule 1240184096 r2 random wide one cell: 12 step counts, last 32767, 896 entries, 0.3s
+320/510 rule 2513817170 r2 random wide patch: 10 step counts, last 16385, 2,817 entries, 1.3s
+321/510 rule 1168930663 r2 random wide one cell: 7 step counts, last 9998, 1,500,001 entries, 20.2s
+322/510 rule 2398686158 r2 random wide patch: 10 step counts, last 16385, 4,031 entries, 1.5s
+323/510 rule 107 r1 one cell: 17 step counts, last 200002, 1,162 entries, 1.0s
+324/510 rule 1194143419 r2 random wide one cell: 12 step counts, last 32766, 5,026 entries, 3.3s
+325/510 rule 1154748391 r2 random wide one cell: 5 step counts, last 8190, 1,500,001 entries, 24.7s
+326/510 rule 3232341320 r2 random wide one cell: 12 step counts, last 32767, 3,416 entries, 6.6s
+327/510 rule 481988424 r2 random wide one cell: 12 step counts, last 32767, 1,244 entries, 0.3s
+328/510 rule 126217038 r2 random wide patch: 4 step counts, last 6007, 1,500,001 entries, 9.0s
+329/510 rule 45 r1 one cell: 6 step counts, last 9972, 1,485,930 entries, 17.7s
+330/510 rule 183 r1 one cell: 17 step counts, last 200003, 30 entries, 1.5s
+331/510 rule 94 r1 one cell: 17 step counts, last 200003, 2,279 entries, 39.8s
+332/510 rule 2541649640 r2 totalistic patch: 4 step counts, last 6007, 1,500,001 entries, 9.3s
+333/510 rule 183 r1 patch 40: 17 step counts, last 200003, 4,102 entries, 39.4s
+334/510 rule 1580101191 r2 random wide one cell: 4 step counts, last 6006, 1,500,001 entries, 9.4s
+335/510 rule 584605478 r2 random wide one cell: 4 step counts, last 6007, 1,500,001 entries, 6.1s
+336/510 rule 1771542399 r2 totalistic one cell: 14 step counts, last 40000, 304 entries, 0.2s
+337/510 rule 106 r1 patch 300: 5 step counts, last 23456, 1,500,001 entries, 5.5s
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-buta4mfq', '/mp-bsqzr7rj', '/mp-93tlucfv', '/mp-_163w63x', '/mp-jfq_5q4b', '/mp-2cmp6icl'}
+  warnings.warn(

@@ -1,0 +1,54 @@
+1. The engine as a for-loop (the form before any addition: step, combine, apply, size)
+   rule 30, ring of 257: fast_forward(pocket, 2**10) returned the row after 10 real steps; combines 10, largest object 257 bits, rule applications 10
+   rule 30, ring of 257: fast_forward(pocket, 2**100) returned the row after 100 real steps; combines 100, largest object 257 bits, rule applications 100
+   rule 30, ring of 257: fast_forward(pocket, 2**1000) returned the row after 1000 real steps; combines 1000, largest object 257 bits, rule applications 1000
+   The engine accepted it and the answer is right. No pocket of rule 30 was used: one combine is one real step.
+
+2. Repetition row (rule 30 on a ring of 18): what the 82 combines compute
+   translator ran 3,569 real steps and stored them; loop of 2,844 after a lead-in of 725
+   engine: 76 combines, each `wrap(a + b)` on step counts. Same four answers from one line:
+   path[lead_in + (n - lead_in) % period]. The engine's output is n reduced round the loop.
+
+3. Reuse rows: the engine's recipe against recipes the translator builds itself (zero engine combines)
+   ... ('90', 'one cell', '82', '436', '382', 'True', 'over 300,000', '-')
+   ... ('126', 'one cell', '82', '910', '837', 'True', 'over 300,000', '-')
+   ... ('110', 'one cell', '82', '53,065', '53,707', 'True', 'over 300,000', '-')
+   ... ('105', 'one cell', '81', '885', '773', 'True', 'over 300,000', '-')
+   ... ('129', 'one cell', '99', '1,121', '1,766', 'True', 'over 300,000', '-')
+   ... ('18', '40-cell patch', '82', '2,431', '3,604', 'True', 'over 300,000', '-')
+   ... ('126', '40-cell patch', '82', '753', '1,300', 'True', 'over 300,000', '-')
+   ... ('146', '40-cell patch', '82', '2,431', '3,719', 'True', 'over 300,000', '-')
+   rule  start          engine: combines  entries  power first, 0 combines: entries  same answer  halved, 0 combines: entries  same answer
+   90    one cell       82                436      382                               True         over 300,000                 -          
+   126   one cell       82                910      837                               True         over 300,000                 -          
+   110   one cell       82                53,065   53,707                            True         over 300,000                 -          
+   105   one cell       81                885      773                               True         over 300,000                 -          
+   129   one cell       99                1,121    1,766                             True         over 300,000                 -          
+   18    40-cell patch  82                2,431    3,604                             True         over 300,000                 -          
+   126   40-cell patch  82                753      1,300                             True         over 300,000                 -          
+   146   40-cell patch  82                2,431    3,719                             True         over 300,000                 -          
+   A combine in these rows is Reuse.then: one dictionary lookup that records a pair of recipes.
+
+4. Where the time goes, per scoreboard row, for one jump (microseconds; best of 5)
+   row                                    translator  combine (engine)  apply    encode/decode/other  combines  combine share
+   self-combining: Fibonacci mod 1e9+7    4           226               2        68                   82        75%          
+   self-combining: rule 90, ring of 101   5           534               15       28                   82        92%          
+   self-combining: rule 128, ring of 101  4           1,548             20       29                   82        97%          
+   repetition: rule 30, ring of 18        1,037       15                0        30                   82        1%           
+   nesting: rule 18, ring of 96           11          303               4        41                   82        84%          
+   invariant: rule 184, ring of 100       5           6                 0        23                   82        19%          
+   blurring: rule 146, ring of 99         1,552       471               7        33                   83        23%          
+   averaging: walkers, ring of 51         19          11,508            150      542                  82        94%          
+   reuse: rule 90 from one cell           8           29                720      33                   82        4%           
+   reuse: rule 126 from one cell          9           30                1,685    34                   82        2%           
+   reuse: rule 110 from one cell          33          41                125,128  54                   82        0%           
+   'translator' is the time to build the translation (proof search, or running the real system).
+
+5. What the jump to 1e18 predicts in three rows
+   rule 128, ring of 101, 200 random starts: distinct predictions at 1e18 = 1 (value {0})
+   rule 146 blurred, ring of 99, 200 random starts: distinct predictions at 1e18 = 1 (value {0})
+   walkers, ring of 51: prediction at 1e18 ranges from 0.005406 to 0.005406 (1/51 = 0.019608)
+
+real	0m11.538s
+user	0m9.373s
+sys	0m0.179s

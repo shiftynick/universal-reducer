@@ -1,0 +1,6 @@
+every step count up to 1100 (500 for radius 2): 7300 rows equal to brute force
+combine(1 then 5): AssertionError: piece too small for this recipe
+combine(5 then 1): AssertionError: piece too small for this recipe
+combine(3 then 3): right
+combine(6 then 1): AssertionError: piece too small for this recipe
+combine(7 then 2): right

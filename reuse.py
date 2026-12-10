@@ -118,7 +118,11 @@ class Reuse:
             return out
         level = self.level[piece]
         reach = self.reach * recipe.steps  # how far the recipe can carry a change
-        assert 4 * reach <= 1 << level, "piece too small for this recipe"
+        if 4 * reach > 1 << level:
+            # `then` accepts any two recipes, but `run` only handles the shapes
+            # the engine's doubling builds: two equal halves, or a shorter
+            # recipe followed by a longer one built that way.
+            raise ValueError("piece too small for this recipe")
         left, right, join = self.left, self.right, self.join
         if self.count[piece] == 0:
             out = self.white(level - 1)

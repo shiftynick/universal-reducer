@@ -1,0 +1,23 @@
+direct: 589536 comparisons on widths 1..11, all states
+hidden rule 90: window verdict equals ring verdict in 1024 (rule, scale) cases
+  rules and scales: {18: 1, 22: 2, 26: 1, 82: 1, 90: 1, 146: 1, 154: 1, 210: 1, 218: 1}
+hidden rule 90: 203200 comparisons, widths 2s..14s
+count: width  1: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed [128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158, 160, 162, 164, 166, 168, 172, 174, 176, 178, 180, 182, 186, 188, 190, 192, 194, 196, 198, 200, 202, 206, 208, 210, 212, 214, 216, 218, 220, 222, 224, 228, 230, 232, 234, 236, 238, 242, 244, 246, 248, 250, 252, 254]
+count: width  2: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed [132, 134, 140, 142, 148, 150, 156, 158, 160, 162, 168, 176, 178, 186, 196, 198, 206, 212, 214, 220, 222, 224, 232, 234, 242, 248, 250]
+count: width  3: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed [172, 202, 216, 228]
+count: width  4: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed []
+count: width  5: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed []
+count: width  6: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed []
+count: width  7: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed []
+count: width  8: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed []
+count: width  9: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed []
+count: width 10: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed []
+count: width 11: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed []
+count: width 12: claimed [170, 184, 204, 226, 240]; claimed but false []; true but unclaimed []
+blur: 3716 entries from coarse_search, all re-derived independently; 14329616 ring comparisons
+   {'moves': 35, 'still': 37, 'cannot run': 10, 'empty': 53, 'none': 105}
+   moves: [44, 100, 105, 130, 132, 134, 140, 144, 146, 148, 152, 153, 156, 158, 162, 165, 176, 178, 182, 186, 188, 190, 194, 195, 196, 198, 203, 206, 214, 217, 220, 222, 230, 242, 246]
+blur through the engine: 1178240 comparisons
+rules with a proof-carrying route: 97
+cycling: 588150 comparisons on random maps
+PROBLEMS: 0

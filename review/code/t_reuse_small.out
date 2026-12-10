@@ -1,0 +1,9 @@
+0/976 jobs, 5506 comparisons, 0 mismatches
+100/976 jobs, 302778 comparisons, 0 mismatches
+200/976 jobs, 600051 comparisons, 0 mismatches
+300/976 jobs, 941883 comparisons, 0 mismatches
+400/976 jobs, 1340390 comparisons, 0 mismatches
+500/976 jobs, 1738951 comparisons, 0 mismatches
+600/976 jobs, 2030499 comparisons, 0 mismatches
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-zurt43yi', '/mp-z1p2cm09', '/mp-gvpxfnlv', '/mp-anws7mte', '/mp-w2_nw9c4', '/mp-os6c5g7z'}
+  warnings.warn(

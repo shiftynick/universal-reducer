@@ -1,0 +1,7 @@
+0/304 rules, 2843 comparisons, 0 starts cut short by the cap, 0 mismatches
+20/304 rules, 45215 comparisons, 2 starts cut short by the cap, 0 mismatches
+40/304 rules, 93379 comparisons, 4 starts cut short by the cap, 0 mismatches
+60/304 rules, 150251 comparisons, 4 starts cut short by the cap, 0 mismatches
+80/304 rules, 198430 comparisons, 4 starts cut short by the cap, 0 mismatches
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-wftec0l4', '/mp-8rrjmmt1', '/mp-61fg02n6', '/mp-fndzzlox', '/mp-hp98oi7r', '/mp-350ncpz3'}
+  warnings.warn(

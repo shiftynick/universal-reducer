@@ -1,0 +1,54 @@
+a. Averaging row: 20,000 walkers on a ring of 51, the engine's prediction far out
+   After about 10,000 steps every walker is equally likely to be in any cell (the slowest mode has
+   shrunk by 6e-09), so from then on the true share of each cell is 1/51 = 0.01961,
+   and a real crowd is 20,000 independent uniform positions. The pocket's own `close` is the judge.
+      steps   predicted shares add up to   smallest    largest  passes its own tolerance against 20 real crowds
+        1e4                     1.000000    0.01961    0.01961  20/20
+        1e6                     1.000000    0.01961    0.01961  20/20
+        1e9                     1.000000    0.01961    0.01961  20/20
+       1e12                     0.999999    0.01961    0.01961  20/20
+       1e13                     0.999987    0.01961    0.01961  20/20
+       1e14                     0.999871    0.01961    0.01961  20/20
+       1e15                     0.998712    0.01958    0.01958  20/20
+       1e16                     0.987198    0.01936    0.01936  20/20
+       1e17                     0.879112    0.01724    0.01724  13/20
+       1e18                     0.275702    0.00541    0.00541  0/20
+   Cause: combining two spreads multiplies their totals, so a total of 1 - e becomes 1 - 2e at every doubling.
+
+b. Reuse from one black cell: cache entries against steps (write-up: rule 30 'gets no help')
+   If reuse gave no help at all the cache would grow like the number of cells computed, steps squared:
+   exponent 2. Exponent = log(ratio of entries) / log(ratio of steps) between consecutive rows.
+   rule  90     250:        55     500:        59 (exp 0.10)    1000:        63 (exp 0.09)    2000:        67 (exp 0.09)    4000:        71 (exp 0.08)    8000:        75 (exp 0.08)   16000:        79 (exp 0.07)   32000:        83 (exp 0.07)
+   rule 110     250:       756     500:     1,348 (exp 0.83)    1000:     2,203 (exp 0.71)    2000:     3,965 (exp 0.85)    4000:     5,170 (exp 0.38)    8000:     6,671 (exp 0.37)   16000:     7,945 (exp 0.25)   32000:     9,039 (exp 0.19)
+   rule  30     250:     2,016     500:     6,654 (exp 1.72)    1000:    23,269 (exp 1.81)    2000:    71,570 (exp 1.62)    4000:   169,389 (exp 1.24)    8000:   481,572 (exp 1.51)   16000: 1,732,142 (exp 1.85)   32000: over 2,500,000
+   rule  45     250:     1,802     500:     6,327 (exp 1.81)    1000:    23,303 (exp 1.88)    2000:    70,623 (exp 1.60)    4000:   164,735 (exp 1.22)    8000:   459,527 (exp 1.48)   16000: 1,647,355 (exp 1.84)   32000: over 2,500,000
+
+c. Blurring: the 35 rules with 'an exact blurred version that moves and that the algorithm can run'
+   every runnable blurred rule is a spreading rule (all-black or any-black wins): 31 rules
+   at least one is a cancelling (XOR) rule: 4 rules: [105, 153, 165, 195]
+   From 40 random starts on a ring of 96: the last blurred step (out of 128+ tried) at which the TRUE blurred
+   picture was anything other than all white or all black (median, worst):
+   blank within 3 blurred steps from every random start: 25 rules: [44, 100, 130, 132, 134, 140, 144, 146, 148, 156, 158, 162, 176, 178, 182, 186, 190, 198, 203, 214, 217, 220, 222, 242, 246]
+     rule 105: median 191, worst 191   [blocks of 2; coarse cell is black for ['00', '10']; coarse rule 150]
+     rule 152: median 2, worst 4   [blocks of 2; coarse cell is black for ['11']; coarse rule 136]
+     rule 153: median 191, worst 191   [blocks of 2; coarse cell is black for ['00', '10']; coarse rule 102]
+     rule 165: median 191, worst 191   [blocks of 2; coarse cell is black for ['00', '10']; coarse rule 90]
+     rule 188: median 1, worst 6   [blocks of 2; coarse cell is black for ['00']; coarse rule 192]
+     rule 194: median 1, worst 5   [blocks of 2; coarse cell is black for ['11']; coarse rule 192]
+     rule 195: median 191, worst 191   [blocks of 2; coarse cell is black for ['00', '10']; coarse rule 60]
+     rule 196: median 2, worst 4   [blocks of 2; coarse cell is black for ['11']; coarse rule 192]
+     rule 206: median 1, worst 4   [blocks of 2; coarse cell is black for ['00']; coarse rule 136]
+     rule 230: median 1, worst 5   [blocks of 2; coarse cell is black for ['00']; coarse rule 136]
+   rule 146 (the write-up's example): median 0, worst 2   [blocks of 3; coarse cell is black for ['111']; coarse rule 128]
+
+d. Rules 18 and 146 from random 40-cell patches: when does the row enter the thinly-spread set
+   (all black cells an even distance apart), where the proof says the rule IS rule 90 for ever?
+   rule 18: last step (of 6000) at which a patch was NOT thinly spread, 12 patches: [6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000]
+   rule 146: last step (of 6000) at which a patch was NOT thinly spread, 12 patches: [6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000]
+   rule 126: no hidden rule 90 of the kind the proof searches for (scales 1 to 4)
+   rule 122: no hidden rule 90 of the kind the proof searches for (scales 1 to 4)
+   rule 182: no hidden rule 90 of the kind the proof searches for (scales 1 to 4)
+
+real	1m3.693s
+user	0m50.445s
+sys	0m1.323s

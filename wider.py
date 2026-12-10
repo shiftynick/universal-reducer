@@ -20,6 +20,9 @@ from finder import find, measured, patch, ring_step
 from reuse import reuse_line
 from translators import jump
 
+if not __debug__:
+    raise SystemExit("Run without -O: the checks here are assert statements, and -O switches them off.")
+
 SAMPLE = int(sys.argv[1]) if len(sys.argv) > 1 else 300
 FAR = 10**18
 ONE_CELL = (0, 1)

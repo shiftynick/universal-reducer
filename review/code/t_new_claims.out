@@ -1,0 +1,6 @@
+(a) one black cell at step 1e18: no answer 11; nothing differs from the background 42; 1 to 199 cells 128; 200 or more 75; counts differing from the independent Hashlife: 0
+(b) of the 35 rules, blurred picture NOT all one colour within 7 blurred steps from some random start: [(105, '>60'), (153, '>60'), (165, '>60'), (195, '>60'), (230, 8)]
+(c) 80-cell patches, 12 each: rules with failures (out of 12): {110: 2}
+(c) 160-cell patches, 12 each: rules with failures (out of 12): {110: 1}
+(c) 320-cell patches, 12 each: rules with failures (out of 12): {18: 1, 110: 1, 124: 1, 129: 2, 146: 2, 161: 1}
+(d) of the 11 'nothing found' rules, reaching 1e18 from one cell with 2,000,000 entries: []

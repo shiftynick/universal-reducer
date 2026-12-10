@@ -1,0 +1,77 @@
+kind                       system                                           added to the form                                    checked to n  jump to n     combines  largest object (bits)  steps translator ran  seconds
+self-combining             Fibonacci mod 1e9+7                              none                                                 5,000         1e+18         82        120                    0                     0.0003 
+self-combining             Fibonacci, exact                                 none                                                 2,000         1e+06         25        2,776,965              0                     0.2236 
+self-combining             rule 90, ring of 101                             none                                                 600           1e+18         82        101                    0                     0.0006 
+self-combining             rule 60, ring of 101                             none                                                 600           1e+18         82        101                    0                     0.0005 
+self-combining             rule 150, ring of 101                            none                                                 600           1e+18         82        101                    0                     0.0007 
+self-combining             rule 128, ring of 101                            none                                                 80            1e+18         82        101                    0                     0.0026 
+repetition                 rule 30, ring of 18                              state map                                            10,807        1e+18         82        12                     3,569                 0.0000 
+nesting (start-dependent)  rule 18, ring of 96                              start condition                                      600           1e+18         82        96                     0                     0.0003 
+nesting (start-dependent)  rule 22, ring of 96                              start condition, state map, 2 steps per pocket step  600           1e+18         81        48                     0                     0.0001 
+invariant                  rule 184 (traffic), ring of 100                  feature                                              600           1e+18         82        1                      0                     0.0000 
+blurring                   rule 146 (chaotic), ring of 99                   feature, 3 steps per pocket step                     300           1e+18         83        33                     0                     0.0005 
+averaging                  20,000 random walkers, ring of 51                feature, tolerance                                   300           1e+18         82        3,264                  0                     0.0096 
+reuse                      rule 90 from one cell, endless line              recipes, cache                                       2,000         1e+18         82        436 entries            0                     0.0007 
+reuse                      rule 126 from one cell, endless line             recipes, cache                                       2,000         1e+18         82        910 entries            0                     0.0017 
+reuse                      rule 110 from one cell, endless line             recipes, cache                                       5,000         1e+18         82        53,065 entries         0                     0.1932 
+self-combining             add a 10,000-bit number over and over            none                                                 2,000         over 2^9,999  14911     20,000                 0                     0.0119 
+clever algorithm           the same product by the fast method, as recipes  recipes: the translator does the work                64            313           12        2,496                  0                     0.0843 
+reuse                      rule 105 from one cell, endless line             recipes, cache, 2 steps per pocket step              2,000         1e+18         81        885 entries            0                     0.0018 
+reuse                      rule 129 from one cell, endless line             recipes, cache, head start                           2,000         1e+18         99        1,121 entries          1                     0.0023 
+
+What the partial pockets predict:
+  rule 184 (traffic), ring of 100: predicts only the number of black cells
+  rule 146 (chaotic), ring of 99: blocks of 3; coarse cell is black for ['111']; coarse rule 128
+  20,000 random walkers, ring of 51: predicts the share of walkers in each cell, within sampling noise
+  random walkers: largest gap seen was 3.8 times the expected sampling noise
+
+Rules the engine runs directly on every start: 16 of 256
+  [0, 60, 90, 102, 128, 136, 150, 160, 170, 192, 204, 238, 240, 250, 252, 254]
+
+Elementary rules hiding a copy of rule 90 on thinly spread states, by scale:
+  scale 1: [18, 26, 82, 90, 146, 154, 210, 218]
+  scale 2: [22]
+
+Rules whose number of black cells never changes: [170, 184, 204, 226, 240]
+
+Exact blurred versions (blocks of 2 or 3) of the other 240 rules:
+  blurred rule moves and the engine can run it: 35
+    [44, 100, 105, 130, 132, 134, 140, 144, 146, 148, 152, 153, 156, 158, 162, 165, 176, 178, 182, 186, 188, 190, 194, 195, 196, 198, 203, 206, 214, 217, 220, 222, 230, 242, 246]
+  blurred picture only freezes or shifts: 37
+  blurred rule exists but the engine cannot run it: 10
+    [5, 38, 46, 52, 95, 116, 139, 155, 209, 211]
+  only the empty kind (some pattern never appears): 53
+  none found: 105
+
+Reuse, table entries filled from one cell:
+  rule 90: 63 for 1,000 steps, 79 for 3,000 steps
+  rule 30: 23,269 for 1,000 steps, 119,612 for 3,000 steps
+
+Multiplying two numbers, counted in single-bit additions
+(adding one at a time would take about 2 to the power of the number of bits):
+  bits     engine on repeated addition  school method   fast method  engine / fast  fast method as recipes  combines
+  1,000    763,150                      1,000,000       320,086      2.4            332,705                 5       
+  10,000   75,242,206                   100,000,000     12,324,979   6.1            19,653,450              12      
+  100,000  7,533,590,819                10,000,000,000  482,082,349  15.6           678,076,966             16      
+
+Pocket finder: all 256 rules, each tried with no knowledge of the rule
+  direct            16 rules   proved: the engine runs the rule itself, from every start
+  hidden rule 90     9 rules   proved: the whole row, from thinly spread starts
+  count              5 rules   proved: the number of black cells, from every start
+  blur              72 rules   proved: a blurred picture, from every start
+  settles          217 rules   measured: in a loop within 20 ring-widths of steps, from 6 random starts on each of 3 ring sizes
+  reuse, one cell  245 rules   measured: reaches step 1e18 within 100,000 table entries from one black cell
+  reuse, patches   234 rules   measured: the same from every one of 12 random 40-cell patches
+  the strongest thing found for each rule:
+    the whole row from crowded random starts: 221
+    the whole row, but only from small patches on a blank line: 15: [18, 105, 107, 110, 122, 124, 126, 129, 146, 153, 161, 165, 182, 183, 195]
+    the whole row, but only from special starts: 9: [22, 54, 106, 109, 120, 137, 147, 151, 193]
+    a summary only: 0
+    nothing: 11: [30, 45, 73, 75, 86, 89, 101, 135, 149, 169, 225]
+  rules that fail from one cell: [30, 45, 73, 75, 86, 89, 101, 135, 149, 169, 225]
+  rules that fail from some patch: [22, 30, 45, 54, 73, 75, 86, 89, 94, 101, 106, 109, 120, 133, 135, 137, 147, 149, 151, 169, 193, 225]
+  rules that do not settle: [18, 22, 30, 45, 54, 60, 73, 75, 86, 89, 90, 101, 102, 105, 106, 107, 109, 110, 120, 122, 124, 126, 129, 135, 137, 146, 147, 149, 150, 151, 153, 161, 165, 169, 182, 183, 193, 195, 225]
+  close to a budget (the finder disagrees with itself across mirror images): [41, 107, 121]
+  a whole-row formula exists but the finder did not find it: [105, 153, 165, 195]
+
+All checks passed.

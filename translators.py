@@ -427,6 +427,10 @@ def diffusion(moves: dict[int, float], width: int) -> Pocket:
 
     The step object is that spread; combining two is the same wrap-around
     multiplication as in additive_ca, with real numbers in place of XOR.
+
+    The result is rescaled to total exactly 1. Without that, the rounding
+    error in the total doubles at every doubling, and by step 10**18 most of
+    the crowd has leaked away.
     """
     def multiply(a, b):
         out = [0.0] * width
@@ -434,7 +438,8 @@ def diffusion(moves: dict[int, float], width: int) -> Pocket:
             if x:
                 for j, y in enumerate(b):
                     out[(i + j) % width] += x * y
-        return out
+        total = sum(out)
+        return [x / total for x in out]
 
     step = [0.0] * width
     for move, chance in moves.items():

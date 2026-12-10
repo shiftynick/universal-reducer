@@ -7,7 +7,7 @@ import random
 import time
 from collections import Counter
 
-from clever import Meter, fast, one_step, repeated_addition, school
+from clever import Meter, digits_of, fast, recipes, repeated_addition, school
 from engine import fast_forward
 from finder import GROUPS, ROUTES, find, group, mirror, ring_step, twin
 from reuse import reuse_line
@@ -16,6 +16,9 @@ from translators import (
     coarse_search, conserved_count, cycling, direct_rule, emulation_scale, jump, linear,
     sparse_nested, whole_state,
 )
+
+if not __debug__:
+    raise SystemExit("Run without -O: the checks here are assert statements, and -O switches them off.")
 
 BIG = 10**18
 random.seed(1)
@@ -263,6 +266,8 @@ def noise_units(predicted, actual):
 
 
 check(t, walk(), start, 300, every=3, watch=noise_units)
+far, _ = jump(t, start, BIG)  # by then the crowd is spread evenly round the ring
+assert all(abs(share - 1 / WIDTH_W) < 1e-9 for share in far), "the long jump should end evenly spread"
 state, caught = start, 0
 lopsided = walk(lean=0.6)  # a crowd that drifts must NOT pass as matching the prediction
 for n in range(1, 61):
@@ -366,7 +371,8 @@ for rule in (90, 30):
 
 # 9. Clever algorithms: multiplying two large numbers.
 #    Repeated addition fits the form unchanged, and the engine turns it into
-#    the school method. The fast method beats that and does not fit.
+#    the school method. The fast method beats that. It goes through the engine
+#    only as recipes, with all the work done when the recipe is carried out.
 def big_number(bits):
     return random.getrandbits(bits) | (1 << (bits - 1)) | 1
 
@@ -382,23 +388,29 @@ check_split(t, 0)
 assert jump(t, 0, b)[0] == a * b
 record("self-combining", "add a 10,000-bit number over and over", t, 0, 2000, big_n=b)
 
-t = one_step(a, Meter())
-check(t, lambda x: x * a, b, 3)
-record("clever algorithm", "the same product by the fast method", t, b, 3,
-       extras="does not fit: one step, engine idle", big_n=1)
+LENGTHS = 64  # the recipe route is checked at every length up to this many digits
+for digits in range(1, LENGTHS + 1):
+    x, y = big_number(32 * digits), big_number(32 * digits - random.randrange(32))
+    assert jump(recipes(Meter()), (x, y), digits_of(x, y))[0] == x * y
+t = recipes(Meter())
+record("clever algorithm", "the same product by the fast method, as recipes", t, (a, b), LENGTHS,
+       extras="recipes: the translator does the work", big_n=digits_of(a, b))
 
 multiplying = []
 for bits in (1_000, 10_000, 100_000):
     a, b = big_number(bits), big_number(bits)
-    doubling, by_school, by_fast = Meter(), Meter(), Meter()
+    doubling, by_school, by_fast, by_recipe = Meter(), Meter(), Meter(), Meter()
     assert jump(repeated_addition(a, doubling), 0, b)[0] == a * b
     assert school(a, b, by_school) == a * b
     assert fast(a, b, by_fast) == a * b
-    multiplying.append((bits, doubling.bits, by_school.bits, by_fast.bits))
-for (_, d1, s1, f1), (_, d2, s2, f2) in zip(multiplying, multiplying[1:]):
+    product, result = jump(recipes(by_recipe), (a, b), digits_of(a, b))
+    assert product == a * b
+    multiplying.append((bits, doubling.bits, by_school.bits, by_fast.bits, by_recipe.bits, result.combines))
+for (_, d1, s1, f1, r1, _), (_, d2, s2, f2, r2, _) in zip(multiplying, multiplying[1:]):
     assert 90 < d2 / d1 < 110 and 90 < s2 / s1 < 110, "ten times the digits should cost about 100 times"
     assert 30 < f2 / f1 < 45, "the fast method should cost about 38 times"
-    assert d2 / f2 > 2 * d1 / f1, "the engine should fall further behind as the numbers grow"
+    assert d2 / f2 > 2 * d1 / f1, "the engine's own doubling should fall further behind as the numbers grow"
+    assert r2 / r1 < 70 and r2 < 2 * f2, "the recipe route should keep pace with the fast method"
 
 
 # 10. The pocket finder: every automatic route, tried on all 256 rules with no
@@ -485,6 +497,7 @@ borderline = sorted(
     or any((rule in has[route]) != (mirror(rule) in has[route]) for route in ("reuse, one cell", "reuse, patches"))
 )
 
+
 # What the finder missed: rules 105, 153, 165 and 195 are rules 150, 102, 90
 # and 60 with the output colour flipped, so a whole-row formula exists for them.
 missed = []
@@ -545,10 +558,11 @@ for rule in (90, 30):
     print(f"  rule {rule}: {growth[rule, 1000]:,} for 1,000 steps, {growth[rule, 3000]:,} for 3,000 steps")
 print("\nMultiplying two numbers, counted in single-bit additions")
 print("(adding one at a time would take about 2 to the power of the number of bits):")
-sweep = [("bits", "engine on repeated addition", "school method", "fast method", "engine / fast")] + [
-    (f"{bits:,}", f"{d:,}", f"{s:,}", f"{f:,}", f"{d / f:.1f}") for bits, d, s, f in multiplying
+sweep = [("bits", "engine on repeated addition", "school method", "fast method", "engine / fast",
+          "fast method as recipes", "combines")] + [
+    (f"{bits:,}", f"{d:,}", f"{s:,}", f"{f:,}", f"{d / f:.1f}", f"{r:,}", str(c)) for bits, d, s, f, r, c in multiplying
 ]
-widths = [max(len(r[i]) for r in sweep) for i in range(5)]
+widths = [max(len(r[i]) for r in sweep) for i in range(len(sweep[0]))]
 for r in sweep:
     print("  " + "  ".join(cell.ljust(w) for cell, w in zip(r, widths)))
 print("\nPocket finder: all 256 rules, each tried with no knowledge of the rule")

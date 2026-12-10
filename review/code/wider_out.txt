@@ -1,0 +1,9 @@
+The routes that need no design, on three families of rules
+(each rule is counted once, under the first heading that fits):
+  family                         settles into a loop  restless, but reducible from every patch  restless, reducible only from one cell  nothing found
+  elementary (all 256)           217 (85%)            19 (7%)                                   9 (4%)                                  11 (4%)      
+  totalistic, wider (all 64)     34 (53%)             4 (6%)                                    13 (20%)                                13 (20%)     
+  random, wider (sample of 300)  114 (38%)            36 (12%)                                  48 (16%)                                102 (34%)    
+
+Wider rules reducible from patches without settling, confirmed to step 1,500: 8 of 36 checked
+Census took 267 seconds. All checks passed.
