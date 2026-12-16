@@ -184,6 +184,33 @@ def far_check(machine, steps, rng, cells=200_000, radius=1):
     return compared
 
 
+def long_check(machine, upto, rng, cells=50_000, radius=1):
+    """Compare the machine with step-by-step running up to step `upto`, for
+    when reuse runs out of budget. Checks 16 rows past the drawing, the last
+    of them row `upto`, mostly where the row differs from the background. Returns the number of cells compared, or False on a
+    mismatch."""
+    offset, bits = machine.start
+    home = radius * upto + 64
+    width = bits.bit_length() + 2 * home
+    step = ring_step(machine.rule, width, radius)
+    times = set(rng.sample(range(upto // 4, upto), 15)) | {upto}
+    full = (1 << width) - 1
+    cells_now, compared = bits << home, 0
+    for t in range(upto + 1):
+        if t in times:  # most samples where the row differs from the background
+            differ = cells_now ^ (full if background(machine.rule, t, radius) else 0)
+            lo = max(0, (differ & -differ).bit_length() - 65) if differ else 0
+            hi = min(width, differ.bit_length() + 64) if differ else width
+            sample = list(range(lo, hi)) if hi - lo <= cells // len(times) else \
+                [rng.randrange(lo, hi) for _ in range(cells // len(times))]
+            for i in sample + [rng.randrange(width) for _ in range(len(sample) // 8)]:
+                if machine.cell(t, offset - home + i) != (cells_now >> i) & 1:
+                    return False
+                compared += 1
+        cells_now = step(cells_now)
+    return compared
+
+
 def search(rule, start=(0, 1), radius=1, first_only=False):
     """Every frame and scaling in which the picture from `start` has a
     machine that reproduces the cells drawn. Returns a list of Machines."""
@@ -210,46 +237,58 @@ def search(rule, start=(0, 1), radius=1, first_only=False):
     return found
 
 
-# --- the census: every elementary rule, from one black cell and from three random patches ---
+# --- the census: every rule of a family, from one black cell and from three random patches ---
 
 FAR_STEPS = (100_003, 1_000_003)
+LONG = 16_384  # step-by-step check, for when reuse runs out of budget
 
 
 def _census_job(job):
     import random
-    rule, start = job
-    machines = search(rule, start=start, first_only=True)
+    rule, start, radius = job
+    machines = search(rule, start=start, radius=radius, first_only=True)
     if not machines:
         return rule, start, None
     m = machines[0]
-    far = far_check(m, FAR_STEPS, random.Random(rule), cells=50_000)
-    return rule, start, {"p": m.p, "q": m.q, "drift": m.drift, "states": m.states, "far": far}
+    far = far_check(m, FAR_STEPS, random.Random(rule), cells=50_000, radius=radius)
+    long = long_check(m, LONG, random.Random(rule), radius=radius) if far is None else None
+    return rule, start, {"p": m.p, "q": m.q, "drift": m.drift, "states": m.states, "far": far, "long": long}
 
 
 def main():
+    """python3 automatic.py [elementary|wider]: the same rules and starts as
+    the measured scale in spectrum_<family>.json."""
     import json
     import sys
     import time
     from multiprocessing import Pool
-    out = sys.argv[1] if len(sys.argv) > 1 else "automatic_elementary.json"
-    with open("spectrum_elementary.json") as handle:  # the same starts as the measured scale
-        starts = [tuple(start) for start in json.load(handle)["starts"]]
+    family = sys.argv[1] if len(sys.argv) > 1 else "elementary"
+    out = f"automatic_{family}.json"
+    with open(f"spectrum_{family}.json") as handle:
+        record = json.load(handle)
+    starts = [tuple(start) for start in record["starts"]]
+    rules, radius = [int(rule) for rule in record["filled"]], record["radius"]
     t0 = time.perf_counter()
     with Pool(8) as pool:
-        results = pool.map(_census_job, [(rule, start) for rule in range(256) for start in starts])
+        results = pool.map(_census_job, [(rule, start, radius) for rule in rules for start in starts])
     found = {}
     for rule, start, machine in results:
         found.setdefault(rule, [None] * len(starts))[starts.index(start)] = machine
     with open(out, "w") as handle:
-        json.dump({"starts": starts, "far_steps": FAR_STEPS, "found": found}, handle)
-    print(f"{len(starts)} starts for each of 256 rules in {time.perf_counter() - t0:.0f} seconds, written to {out}")
-    one = [r for r in range(256) if found[r][0]]
-    every = [r for r in range(256) if all(found[r][1:])]
-    print(f"a machine from one black cell: {len(one)} rules; missing: {sorted(set(range(256)) - set(one))}")
-    print(f"a machine from every patch: {len(every)} rules; missing: {sorted(set(range(256)) - set(every))}")
-    checks = [m["far"] for ms in found.values() for m in ms if m]
-    print(f"far checks: {sum(1 for c in checks if c)} passed, {sum(1 for c in checks if c is False)} failed,"
-          f" {sum(1 for c in checks if c is None)} could not be run (reuse out of budget)")
+        json.dump({"family": family, "radius": radius, "starts": starts, "far_steps": FAR_STEPS,
+                   "long": LONG, "found": found}, handle)
+    print(f"{len(starts)} starts for each of {len(rules)} rules in {time.perf_counter() - t0:.0f} seconds,"
+          f" written to {out}")
+    one = [r for r in rules if found[r][0]]
+    every = [r for r in rules if all(found[r][1:])]
+    print(f"a machine from one black cell: {len(one)} rules; missing: {sorted(set(rules) - set(one))}")
+    print(f"a machine from every patch: {len(every)} rules; missing: {sorted(set(rules) - set(every))}")
+    machines = [m for ms in found.values() for m in ms if m]
+    print(f"far checks against reuse: {sum(1 for m in machines if m['far'])} passed,"
+          f" {sum(1 for m in machines if m['far'] is False)} failed,"
+          f" {sum(1 for m in machines if m['far'] is None)} could not be run (reuse out of budget)")
+    print(f"of those, checked step by step to step {LONG}: {sum(1 for m in machines if m['long'])} passed,"
+          f" {sum(1 for m in machines if m['long'] is False)} failed")
 
 
 if __name__ == "__main__":

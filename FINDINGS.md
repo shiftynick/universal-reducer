@@ -26,7 +26,7 @@ The useful question is the smaller one tested here: how much of the reducing can
 - **Doubling does the reducing by itself for one kind of pocket.** For three more kinds the translator supplies a map and doubling does the rest. For the remaining kinds the algorithm supplies a count or a schedule and none of the work.
 - **"Fits the form" turned out to measure nothing.** The form lets a translator supply any code, so everything fits, fast multiplication included. The first version's tally of seven kinds that fit and one that did not is withdrawn.
 - **Doubling's own reach has a limit that can be stated.** On multiplication it arrives at the school method. The fast method is 3 times cheaper at 1,000 bits, 7 times at 10,000 and 18 times at 100,000, and the gap keeps growing.
-- **Finding pockets automatically works by noticing repeats, and it is close to all or nothing.** Measured by how fast its memory grows, reuse reduces 92% of the simplest family of rules and 56% of a larger family completely, 1 to 2% partly, and the rest not at all. A later search for finite-machine formulas found nearly the same pockets as reuse, with different blind spots.
+- **Finding pockets automatically works by noticing repeats, and it is close to all or nothing.** Measured by how fast its memory grows, reuse reduces 92% of the simplest family of rules and 56% of a larger family completely, 1 to 2% partly, and the rest not at all. A later search for finite-machine formulas found nearly the same pockets as reuse, with different blind spots, and on the larger family it found none that reuse had missed.
 
 ## Method
 
@@ -117,6 +117,19 @@ Over all 256 rules, with the same starts as the measured scale:
 
 So the two automatic routes find nearly the same pockets in this family, with different blind spots: reuse misses patterns that repeat only at offsets that are not powers of two, and the machine search misses patterns with a long start-up. Neither found anything from one black cell for rule 30's family, rule 45's family or rule 73.
 
+**On the wider rules the machine search found nothing that reuse had missed.** It was run on the same 364 wider rules and the same four starts as the measured scale, with frames drifting at up to two cells per step:
+
+| | Machine found | Reuse reduces fully |
+|---|---|---|
+| Counting rules (64), from one black cell | 50 | 51 |
+| Counting rules, from every patch | 32 | 40 |
+| Random rules (300), from one black cell | 164 | 205 |
+| Random rules, from every patch | 98 | 169 |
+
+Every one of the 661 rule-and-start pairs where a machine was found is also reduced fully by reuse, and the search found no machine where reuse reduces only partly. All 661 passed the checks against reuse at steps 100,003 and 1,000,003. The census also had a fallback check, running step by step to step 16,384 for machines that reuse could not check, but it was never needed. The machines are larger here: a median of 92 states and at most 1,499.
+
+So the 42% of random wider rules where reuse finds nothing from patches gained no pocket from this search. That is evidence, not proof, that they have none: the search draws only 4,096 steps, tries only two scalings, and missed many pictures that reuse handles.
+
 ## Where doubling stops: fast multiplication
 
 Multiplying is adding a number to itself many times. Given only that, the algorithm turned about 10^3,010 additions into about 15,000 combines for two 10,000-bit numbers. That is the school method of multiplication in its binary form. The two are the same textbook idea, so this is a restatement and not a discovery.
@@ -169,7 +182,7 @@ The split between the first two columns depends on how long the test waits for a
 - **The measured routes depend on chosen budgets.** A few rules sit close to them. Rule 110's family settles on rings up to 244 cells, but slowly, and one start on a 976-cell ring had not settled after 200 ring-widths of steps, so it is counted as not settling. Rule 41's family lands on both sides of the settling limit.
 - **The patch test is all or nothing.** A rule must pass all 12 patches. Rules 110, 124, 137 and 193 each pass a single patch 93 to 97% of the time, so which row they land in is close to a coin toss. Rules 54 and 147 pass about 80% of patches and rule 73 about a third, yet they sit in the bottom two rows of the census.
 - **Jumps to step 10^18 cannot be checked by running the system.** They are checked by step-by-step running for the first few thousand steps, by known formulas for the number of black cells (rules 18, 90, 105 and 150), and by testing that a jump of a+b steps equals a jump of a steps followed by one of b. The code reviewer added an independent check; see "Confirmed" below. The averaging row shows the risk: it passed every check to step 300 and was wrong at 10^18.
-- **The wider family is only partly checked.** The sample of 300 gives an error of about 5 percentage points either way. Of the 36 restless-but-reducible random rules, 8 were confirmed against step-by-step running to step 1,500. The formula routes were not run on wider rules at all, so "nothing found" there includes any rule with a formula nobody looked for.
+- **The wider family is only partly checked.** The sample of 300 gives an error of about 5 percentage points either way. Of the 36 restless-but-reducible random rules, 8 were confirmed against step-by-step running to step 1,500. Only the machine search was run on the wider rules, among the formula routes, so "nothing found" there still includes any rule with a formula of another kind.
 - **The measured scale stops at two million cache entries.** Baseline rules reach only 4,000 to 65,000 steps before that, and the power of about 1.5 is a fit over that range, not a limit for large n.
 - **The random walkers used a random number generator**, not a system whose own details average out.
 - **The literature check was small**, about twelve searches on each of five topics. "None found" means only that. Its own list of unverified points is at the end of [LITERATURE.md](LITERATURE.md).
@@ -203,8 +216,7 @@ Confirmed:
 
 - Emergent objects, by trying reuse on a two-dimensional system such as the Game of Life.
 - Moore's algebraic decomposition, the other published method that produces formulas, has not been automated.
-- The machine search on the wider rules, and with longer drawings for rule 110's family and the rules it missed from patches.
-- A search for formulas on the wider rules, to learn how much of the 42% baseline is truly without a pocket.
+- The machine search with longer drawings and more scalings, for rule 110's family and the many pictures it missed that reuse handles.
 
 ## Running it
 
@@ -213,7 +225,7 @@ Needs Python 3.10 or later and nothing else.
 - `python3 run.py` checks every pocket against step-by-step running, then prints the scoreboard and the census of all 256 rules. Under a minute. It refuses to run under `python3 -O`, which would switch its checks off.
 - `python3 wider.py` runs the census on the larger family. About six minutes.
 - `python3 extras.py` prints the remaining numbers on this page: the one-cell split, the blurred pictures, the census over twelve seeds, wider patches and waiting times. About two minutes on eight processor cores.
-- `python3 automatic.py` runs the machine search on all 256 rules from four starts and writes `automatic_elementary.json`. About 40 minutes on eight processor cores.
+- `python3 automatic.py elementary` and `python3 automatic.py wider` run the machine search on the same rules and starts as the measured scale and write `automatic_elementary.json` or `automatic_wider.json`. About 40 minutes and two hours on eight processor cores.
 - `python3 spectrum.py show spectrum_elementary.json` and `python3 spectrum.py show spectrum_wider.json` print the measured scale from the stored measurements. `python3 spectrum.py elementary` and `python3 spectrum.py wider` repeat the measurements, in about 3 and 45 minutes on eight processor cores.
 
 | File | What it holds |
@@ -226,6 +238,6 @@ Needs Python 3.10 or later and nothing else.
 | [run.py](run.py) | All checks, the scoreboard and the census. |
 | [wider.py](wider.py) | The larger family of rules. |
 | [spectrum.py](spectrum.py) | The measured scale, with its stored measurements in the two JSON files. |
-| [automatic.py](automatic.py) | The search for finite-machine formulas, with its results in `automatic_elementary.json`. |
+| [automatic.py](automatic.py) | The search for finite-machine formulas, with its results in the two `automatic_*.json` files. |
 | [extras.py](extras.py) | The checks behind the remaining numbers on this page. |
 | [LITERATURE.md](LITERATURE.md) | The check against published work. |
