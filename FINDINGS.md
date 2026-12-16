@@ -26,7 +26,7 @@ The useful question is the smaller one tested here: how much of the reducing can
 - **Doubling does the reducing by itself for one kind of pocket.** For three more kinds the translator supplies a map and doubling does the rest. For the remaining kinds the algorithm supplies a count or a schedule and none of the work.
 - **"Fits the form" turned out to measure nothing.** The form lets a translator supply any code, so everything fits, fast multiplication included. The first version's tally of seven kinds that fit and one that did not is withdrawn.
 - **Doubling's own reach has a limit that can be stated.** On multiplication it arrives at the school method. The fast method is 3 times cheaper at 1,000 bits, 7 times at 10,000 and 18 times at 100,000, and the gap keeps growing.
-- **Finding pockets automatically works by noticing repeats, and it is close to all or nothing.** Measured by how fast its memory grows, reuse reduces 92% of the simplest family of rules and 56% of a larger family completely, 1 to 2% partly, and the rest not at all. Pockets that rest on a formula were found only inside families of formulas a person had already designed.
+- **Finding pockets automatically works by noticing repeats, and it is close to all or nothing.** Measured by how fast its memory grows, reuse reduces 92% of the simplest family of rules and 56% of a larger family completely, 1 to 2% partly, and the rest not at all. A later search for finite-machine formulas found nearly the same pockets as reuse, with different blind spots.
 
 ## Method
 
@@ -95,6 +95,28 @@ Nearly every rule lands at one of two ends. Each rule is placed by its worst res
 
 A scale was expected and two values were found: reuse captures a rule's pattern either entirely or not at all. The literature check found no earlier use of cache growth as a measure, within a small search.
 
+## Formulas by finite machine
+
+[automatic.py](automatic.py) searches for a formula without starting from a hand-picked family of rules. It looks for a small machine that gives the colour of any cell by reading the digits of the step number and the position, lowest first. The work grows only with the number of digits, so a cell at step 10^18 costs about sixty moves. Pictures drawn this way are called automatic; rule 90's is the textbook case ([Rowland and Yassawi](https://arxiv.org/abs/1209.6008)).
+
+The search draws a rule's picture for a few thousand steps, samples it on coarser and coarser grids, and stops if the number of different samples stops growing. Those samples are the machine's states. It then checks the machine against the cells drawn, and against reuse at steps 100,003 and 1,000,003. It tries frames that drift sideways at up to one cell per step, and two scalings: time and space both halved, or time quartered and space halved, which fits patterns whose width grows like the square root of the number of steps.
+
+**Rule 169 has a formula, and reuse was leaving most of it unused.** Seen from a frame that drifts with it, rule 169 from one black cell is a counter: a cell flips when the two cells to one side of it are both black. A 30-state machine, read off the first 16,384 steps, matches all 196,737 cells that differ from the background at step 8,589,934,597. Reuse needs a cache that grows like the square root of the number of steps for the same picture. Rule 225, its mirror image, has the same kind of machine.
+
+Over all 256 rules, with the same starts as the measured scale:
+
+| | Machine found | Reuse reduces fully |
+|---|---|---|
+| From one black cell | 243 | 245 |
+| From every one of three random patches | 212 | 236 |
+
+- **From one black cell the two routes are close but differ.** The machine gets rules 169 and 225, which reuse only partly reduces. Reuse gets rule 110's family (110, 124, 137, 193), where the machine finds nothing within the 4,096 steps it draws. Why was not investigated.
+- **From patches the machine never beats reuse.** It found a machine from every patch for 212 rules, all of them also reduced by reuse. Reuse fully reduces 24 more, among them the rules that are chaotic from crowded starts but predictable from small ones (18, 122, 126, 146, 182). For 17 rules the machine was found from some patches only. These failures are not proof that no machine exists: the search sees a limited window and a limited number of steps, and a long start-up before the pattern turns regular defeats it.
+- **No false formulas were seen.** All 905 machines found passed the checks against reuse at steps 100,003 and 1,000,003, covering up to 50,000 cells per step each.
+- **Machines from patches are larger**: a median of 78 states and at most 477, against a handful from one cell.
+
+So the two automatic routes find nearly the same pockets in this family, with different blind spots: reuse misses patterns that repeat only at offsets that are not powers of two, and the machine search misses patterns with a long start-up. Neither found anything from one black cell for rule 30's family, rule 45's family or rule 73.
+
 ## Where doubling stops: fast multiplication
 
 Multiplying is adding a number to itself many times. Given only that, the algorithm turned about 10^3,010 additions into about 15,000 combines for two 10,000-bit numbers. That is the school method of multiplication in its binary form. The two are the same textbook idea, so this is a restatement and not a discovery.
@@ -123,7 +145,7 @@ The fast method was also already hiding inside the first row of the scoreboard. 
 - **Chaotic rules turned predictable from small starts.** Rules 18, 122, 126, 146 and 182 are chaotic from a crowded start, yet reuse reached step 10^18 from every one of 12 random 40-cell patches. The cost rises with the width of the patch. With 12 patches at each width, 14 of the 15 rules in the second row passed every patch at 40, 80 and 160 cells, and only 7 did at 320 cells.
 - **Nothing found** for rule 30's family (30, 86, 135, 149), rule 45's family (45, 75, 89, 101), and rules 73, 169 and 225. This is not proof that no pocket exists. For rule 30 the question is open: one of Wolfram's three [Rule 30 prize problems](https://writings.stephenwolfram.com/2019/10/announcing-the-rule-30-prizes/) asks whether working out the nth cell of its centre column needs at least about n steps of effort.
 - **It missed formulas a person knows.** Rules 105, 153, 165 and 195 are additive rules with the output colour flipped, so an exact formula exists from every start. The finder got only a blurred version and the small-patch pocket.
-- **Formulas were found only where someone had looked.** The proof-carrying routes found something for 97 rules, each inside a family of formulas designed by hand in the earlier steps.
+- **The proof-carrying routes found formulas only where someone had looked.** They found something for 97 rules, each inside a family of formulas designed by hand in the earlier steps. The machine search, added later, does not need a hand-picked family; see "Formulas by finite machine".
 - **The middle rows depend on the random starts drawn.** Over twelve seeds the four rows held 219 to 222, 13 to 17, 7 to 11 and 10 to 11 rules. The rules that move are 41, 73, 97, 107, 110, 121, 124, 137, 147, 181 and 193.
 
 The two routes that need no design were then run on the wider rules, in [wider.py](wider.py).
@@ -180,8 +202,8 @@ Confirmed:
 ## Open directions
 
 - Emergent objects, by trying reuse on a two-dimensional system such as the Game of Life.
-- A formula for the square-root cases, starting with rule 169 from one cell, to test whether reuse is leaving part of a pocket unused.
-- A search for formulas that does not start from a hand-picked family. The two published methods that produce formulas are Moore's algebraic decomposition and the finite-machine description of nested patterns; neither has been automated.
+- Moore's algebraic decomposition, the other published method that produces formulas, has not been automated.
+- The machine search on the wider rules, and with longer drawings for rule 110's family and the rules it missed from patches.
 - A search for formulas on the wider rules, to learn how much of the 42% baseline is truly without a pocket.
 
 ## Running it
@@ -191,6 +213,7 @@ Needs Python 3.10 or later and nothing else.
 - `python3 run.py` checks every pocket against step-by-step running, then prints the scoreboard and the census of all 256 rules. Under a minute. It refuses to run under `python3 -O`, which would switch its checks off.
 - `python3 wider.py` runs the census on the larger family. About six minutes.
 - `python3 extras.py` prints the remaining numbers on this page: the one-cell split, the blurred pictures, the census over twelve seeds, wider patches and waiting times. About two minutes on eight processor cores.
+- `python3 automatic.py` runs the machine search on all 256 rules from four starts and writes `automatic_elementary.json`. About 40 minutes on eight processor cores.
 - `python3 spectrum.py show spectrum_elementary.json` and `python3 spectrum.py show spectrum_wider.json` print the measured scale from the stored measurements. `python3 spectrum.py elementary` and `python3 spectrum.py wider` repeat the measurements, in about 3 and 45 minutes on eight processor cores.
 
 | File | What it holds |
@@ -203,5 +226,6 @@ Needs Python 3.10 or later and nothing else.
 | [run.py](run.py) | All checks, the scoreboard and the census. |
 | [wider.py](wider.py) | The larger family of rules. |
 | [spectrum.py](spectrum.py) | The measured scale, with its stored measurements in the two JSON files. |
+| [automatic.py](automatic.py) | The search for finite-machine formulas, with its results in `automatic_elementary.json`. |
 | [extras.py](extras.py) | The checks behind the remaining numbers on this page. |
 | [LITERATURE.md](LITERATURE.md) | The check against published work. |
